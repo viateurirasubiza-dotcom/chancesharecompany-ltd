@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <!-- Basic Configuration -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Website Title -->
+    <title>CHANCE SHARE COMPANY LTD | Electronics Store in Nyagatare, Rwanda</title>
+
+    <!-- SEO Description -->
+    <meta name="description" content="Welcome toCHANCE SHARE COMPANY LTD in Nyagatare Town, Rwanda. Discover quality electronics, computers, laptops, phones, accessories and more at competitive prices." />
+    <meta name="keywords" content="CHANCE SHARE COMPANY LTD, Electronics Shop Nyagatare, Electronics Rwanda, Computer Shop Nyagatare, Laptops Rwanda, Phones Nyagatare, Computer Accessories Rwanda, Buy Electronics Rwanda" />
+    <meta name="author" content="CHANCE SHARE COMPANY LTD" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="googlebot" content="index, follow" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://electronic-shop-ashen-nine.vercel.app/" />
+
+    <!-- Local SEO -->
+    <meta name="geo.region" content="RW-02" />
+    <meta name="geo.placename" content="Nyagatare, Rwanda" />
+    <meta name="language" content="English" />
+
+    <!-- Open Graph: Facebook & WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CHANCE SHARE COMPANY LTD" />
+    <meta property="og:title" content="CHANCE SHARE COMPANY LTD — Nyagatare, Rwanda" />
+    <meta property="og:description" content="Shop quality electronics, computers, phones and accessories at CHANCE SHARE COMPANY LTD in Nyagatare Town, Rwanda." />
+    <meta property="og:url" content="https://electronic-shop-ashen-nine.vercel.app/" />
+    <meta property="og:locale" content="en_RW" />
+    <meta property="og:image" content="https://electronic-shop-ashen-nine.vercel.app/og-image.jpg" />
+    <meta property="og:image:alt" content="CHANCE SHARE COMPANY LTD" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CHANCE SHARE COMPANY LTD — Nyagatare" />
+    <meta name="twitter:description" content="Discover electronics, computers, phones and accessories in Nyagatare, Rwanda." />
+    <meta name="twitter:image" content="https://electronic-shop-ashen-nine.vercel.app/og-image.jpg" />
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#0B1220" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <!-- Local Business Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ElectronicsStore",
+      "name": "CHANCE SHARE COMPANY LTD",
+      "url": "https://electronic-shop-ashen-nine.vercel.app/",
+      "description": "Electronics shop located in Nyagatare Town, Rwanda.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Nyagatare",
+        "addressRegion": "Eastern Province",
+        "addressCountry": "RW"
+      },
+      "areaServed": "Nyagatare, Rwanda"
+    }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { 
+            primary: '#10b981', 
+            primaryDark: '#059669',
+            dark: '#0f172a', 
+            accent: '#f59e0b' 
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+    <style>
+      body { font-family: 'Inter', sans-serif; background-color: #f8fafc; overflow-x: hidden; }
+      ::-webkit-scrollbar { width: 6px; height: 6px; }
+      ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+      
+      .hide-scroll::-webkit-scrollbar { display: none; }
+      .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+      /* Keyframes */
+      @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes fadeInScale { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+      @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+      @keyframes pulseSoft { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+      @keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
+      @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+      @keyframes clockPulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.05); opacity: 0.8; } }
+
+      /* Animation Classes */
+      .anim-fade-up { animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+      .anim-scale { animation: fadeInScale 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+      .anim-float { animation: float 3s ease-in-out infinite; }
+      .anim-pulse { animation: pulseSoft 2s ease-in-out infinite; }
+      .anim-clock { animation: clockPulse 2s ease-in-out infinite; }
+      .anim-slide { animation: slideInRight 0.3s ease forwards; }
+      .anim-gradient { background-size: 200% 200%; animation: gradientShift 5s ease infinite; }
+      
+      .stagger-1 { animation-delay: 0.1s; }
+      .stagger-2 { animation-delay: 0.2s; }
+      .stagger-3 { animation-delay: 0.3s; }
+      .stagger-4 { animation-delay: 0.4s; }
+
+      .btn-primary { background: #10b981; transition: all 0.3s ease; }
+      .btn-primary:hover { background: #059669; transform: translateY(-3px); box-shadow: 0 10px 20px -10px rgba(16, 185, 129, 0.6); }
+      .btn-primary:active { transform: translateY(-1px); }
+
+      /* Product Card Effects */
+      .product-card { transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+      .product-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1); }
+      .product-card:hover .product-img { transform: scale(1.1); }
+      .product-card:hover .product-action { opacity: 1; transform: translateY(0); }
+      
+      .product-img { transition: transform 0.5s ease; }
+      .product-action { opacity: 0; transform: translateY(10px); transition: all 0.3s ease; }
+
+      /* Nav Link Effect */
+      .nav-link { position: relative; }
+      .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0%; height: 2px; background: #10b981; transition: width 0.3s ease; }
+      .nav-link:hover::after { width: 100%; }
+
+      /* Footer Specific Animations */
+      @keyframes footerGlow { 0% { transform: translate(0, 0) scale(1); opacity: 0.3; } 50% { transform: translate(-20px, -20px) scale(1.1); opacity: 0.5; } 100% { transform: translate(0, 0) scale(1); opacity: 0.3; } }
+      .footer-glow { animation: footerGlow 8s ease-in-out infinite alternate; }
+      
+      .footer-card { transition: all 0.3s ease; }
+      .footer-card:hover { transform: translateX(5px); background: rgba(255,255,255,0.1); border-color: rgba(16, 185, 129, 0.3); }
+
+      /* Modal Animation */
+      .modal-enter { animation: fadeInScale 0.3s ease forwards; }
+    </style>
+</head>
+
+<body class="text-slate-800 flex flex-col min-h-screen">
+
+<!-- HEADER -->
+<header class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shadow-sm transition-all">
+  <div class="max-w-7xl mx-auto px-4 md:px-6 h-20 flex items-center justify-between gap-4">
+    
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-2 shrink-0 anim-fade-up">
+      <div class="w-10 h-10 rounded-full bg-primary/10 text-primary border border-primary/20 flex items-center justify-center text-xl shadow-sm anim-float">
+        <i class="fas fa-bolt"></i>
+      </div>
+      <div class="hidden sm:block">
+        <span class="font-black text-dark text-lg leading-tight block">CHANCE SHARE</span>
+        <span class="text-[10px] font-bold text-primary uppercase tracking-wider">COMPANY LTD</span>
+      </div>
+    </a>
+
+    <!-- Isaha -->
+    <div class="hidden lg:flex flex-col items-center justify-center anim-fade-up stagger-2">
+      <div class="bg-primary/10 text-primary font-black px-6 py-2 rounded-2xl border border-primary/20 anim-clock shadow-sm flex items-center gap-3">
+        <i class="far fa-clock text-xl"></i>
+        <span id="liveClock" class="text-xl tracking-wider">--:--:--</span>
+      </div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-600 anim-fade-up stagger-3">
+      <a href="#" class="nav-link text-dark">Ahabanza</a>
+      <a href="#products" class="nav-link hover:text-primary transition">Ibikoresho</a>
+      <a href="#about" class="nav-link hover:text-primary transition">Amakuru Yacu</a>
+      <a href="#contact" class="nav-link hover:text-primary transition">Twandikire</a>
+    </nav>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-1 md:gap-3 shrink-0 anim-fade-up stagger-4">
+      <button onclick="toggleWishlist()" class="relative w-10 h-10 rounded-full hover:bg-slate-100 text-slate-600 flex items-center justify-center transition-transform hover:scale-110">
+        <i class="far fa-heart text-xl"></i>
+        <span id="wishBadge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-pink-500 text-white text-[10px] font-black flex items-center justify-center border-2 border-white shadow-sm hidden">0</span>
+      </button>
+      <button onclick="toggleCart()" class="relative w-10 h-10 rounded-full hover:bg-slate-100 text-slate-600 flex items-center justify-center transition-transform hover:scale-110">
+        <i class="fas fa-shopping-cart text-xl"></i>
+        <span id="cartBadge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-accent text-white text-[10px] font-black flex items-center justify-center border-2 border-white shadow-sm">0</span>
+      </button>
+      <button onclick="toggleChat()" class="w-10 h-10 rounded-full bg-primary/10 text-primary hover:bg-primary hover:text-white flex items-center justify-center transition-all hover:scale-110">
+        <i class="fas fa-headset text-xl"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="bg-gradient-to-r from-dark to-slate-800 text-white py-16 md:py-24 px-4 relative overflow-hidden">
+  <div class="absolute inset-0 opacity-10">
+    <div class="absolute -top-20 -left-20 w-96 h-96 bg-primary rounded-full mix-blend-screen filter blur-3xl anim-pulse"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-blue-500 rounded-full mix-blend-screen filter blur-3xl anim-pulse" style="animation-delay: 1s;"></div>
+  </div>
+  <div class="max-w-7xl mx-auto relative z-10 flex flex-col md:flex-row items-center gap-10">
+    <div class="flex-1 text-center md:text-left">
+      <span class="inline-block bg-primary/20 text-primary px-4 py-1.5 rounded-full text-xs font-bold mb-4 border border-primary/30 uppercase tracking-wider anim-fade-up">Murakaza neza kuri CHANCE SHARE COMPANY LDT</span>
+      <h1 class="text-4xl md:text-6xl font-black tracking-tight mb-4 leading-tight anim-fade-up stagger-1">Ibikoresho byubwubatsi byose <br><span class="text-primary">Byiza Cyane i RUBAVU .</span></h1>
+      <p class="text-lg md:text-xl text-slate-300 max-w-xl mb-8 font-medium mx-auto md:mx-0 anim-fade-up stagger-2">Shakisha Amabati, Imisumari, Amahombo, na SIMA ku giciro gito cyane. Tukohereza ibintu aho uri hose muri Rubavu.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start anim-fade-up stagger-3">
+        <a href="#products" class="inline-flex items-center gap-2 bg-primary hover:bg-primaryDark text-white px-8 py-4 rounded-full font-black text-lg shadow-xl shadow-primary/20 transition transform hover:-translate-y-1 justify-center">
+          Reba Ibikoresho Uhitemo <i class="fas fa-arrow-down"></i>
+        </a>
+        <a href="https://wa.me/+250 798 781 303" target="_blank" class="inline-flex items-center gap-2 bg-white text-dark px-8 py-4 rounded-full font-black text-lg shadow-xl transition transform hover:-translate-y-1 justify-center hover:bg-slate-50">
+          <i class="fab fa-whatsapp text-green-500 text-xl"></i> Duhamagare
+        </a>
+      </div>
+    </div>
+    <div class="flex-1 hidden md:block anim-scale stagger-2">
+      <img src="https://instasize.com/api/image/b5b97f6f3213972ef0b8b0512e62f3da17575be78ac94b37d82837896824605a.jpeg" alt="Electronics" class="rounded-3xl shadow-2xl rotate-2 hover:rotate-0 transition duration-500" />
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES BAR -->
+<div class="bg-white border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 md:px-6 py-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-center divide-x divide-slate-100 anim-fade-up">
+    <div class="flex flex-col items-center gap-2 px-2 hover:-translate-y-1 transition transform">
+      <i class="fas fa-truck-fast text-2xl text-primary mb-1"></i>
+      <span class="text-xs font-bold text-dark">Delivery Yihuse</span>
+      <span class="text-[10px] text-slate-500">Muri  Nyagatare nahandi  hose</span>
+    </div>
+    <div class="flex flex-col items-center gap-2 px-2 hover:-translate-y-1 transition transform">
+      <i class="fas fa-shield-check text-2xl text-primary mb-1"></i>
+      <span class="text-xs font-bold text-dark">100% Umwimerere</span>
+      <span class="text-[10px] text-slate-500">Garanti y'ibicuruzwa</span>
+    </div>
+    <div class="flex flex-col items-center gap-2 px-2 hover:-translate-y-1 transition transform">
+      <i class="fas fa-mobile-screen text-2xl text-primary mb-1"></i>
+      <span class="text-xs font-bold text-dark">Kwishyura Byoroshye</span>
+      <span class="text-[10px] text-slate-500">MoMo & Airtel Money</span>
+    </div>
+    <div class="flex flex-col items-center gap-2 px-2 hover:-translate-y-1 transition transform">
+      <i class="fas fa-headset text-2xl text-primary mb-1"></i>
+      <span class="text-xs font-bold text-dark">Ubufasha 24/7</span>
+      <span class="text-[10px] text-slate-500">Turi kumwe nawe</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT (PRODUCTS) -->
+<main id="products" class="flex-1 max-w-7xl mx-auto w-full px-4 md:px-6 py-12">
+  
+  <div class="text-center mb-10 anim-fade-up">
+    <h2 class="text-3xl font-black text-dark mb-2">Ibikoresho  Byacu Bishya</h2>
+    <p class="text-slate-500 font-medium">Hitamo ibikoresho byiza ku giciro gito cyane.</p>
+  </div>
+
+  <!-- Categories -->
+  <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 anim-fade-up stagger-1">
+    <div class="flex items-center gap-2 overflow-x-auto hide-scroll pb-2 w-full md:w-auto">
+      <button onclick="filterCategory('')" class="cat-btn px-6 py-2.5 rounded-full bg-dark text-white text-sm font-bold whitespace-nowrap transition shadow-md hover:-translate-y-0.5">Byose</button>
+      <button onclick="filterCategory('Telefoni')" class="cat-btn px-6 py-2.5 rounded-full bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-bold whitespace-nowrap transition hover:-translate-y-0.5">AMABATI</button>
+      <button onclick="filterCategory('Laptops')" class="cat-btn px-6 py-2.5 rounded-full bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-bold whitespace-nowrap transition hover:-translate-y-0.5">SIMA</button>
+      <button onclick="filterCategory('TV')" class="cat-btn px-6 py-2.5 rounded-full bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-bold whitespace-nowrap transition hover:-translate-y-0.5">IMISUMARI</button>
+      <button onclick="filterCategory('Audio')" class="cat-btn px-6 py-2.5 rounded-full bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-bold whitespace-nowrap transition hover:-translate-y-0.5">AMAHOMBO</button>
+    </div>
+
+    <!-- Mobile Search -->
+    <div class="relative w-full md:hidden group anim-fade-up stagger-2">
+      <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+      <input id="searchInputMobile" placeholder="Shakisha ibicuruzwa..." class="w-full pl-11 pr-4 py-3 rounded-full bg-white border border-slate-200 focus:ring-2 focus:ring-primary/30 text-sm font-medium transition-all" />
+    </div>
+  </div>
+
+  <!-- Products Grid -->
+  <div id="productsGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+    <div class="col-span-full text-center py-20 text-slate-400">
+      <div class="loader mx-auto mb-4"></div>
+      <p class="font-bold">Turi kuzana ibicuruzwa byiza cyane...</p>
+    </div>
+  </div>
+</main>
+
+<!-- ABOUT US SECTION -->
+<section id="about" class="bg-white py-16 md:py-24 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 md:px-6 flex flex-col md:flex-row items-center gap-12">
+    <div class="flex-1 anim-fade-up">
+      <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="About Us" class="rounded-3xl shadow-2xl transition duration-500 hover:scale-105" />
+    </div>
+    <div class="flex-1 text-center md:text-left anim-fade-up stagger-1">
+      <h2 class="text-3xl font-black text-dark mb-4">Amakuru Yacu</h2>
+      <p class="text-slate-600 leading-relaxed mb-6">CHANCE SHARE COMPANY LTD ni ubucuruzi bukomeye bukora mu buryo bwuzuye bwo kugurisha ibikoresho byubwubatsi nibikoresho bya electronic. Twatangiye muri 2025.</p>
+      <p class="text-slate-600 leading-relaxed mb-8">Intego yacu ni uguha abakiriya ibicuruzwa by'umwimerere, ku giciro gito, hamwe na serivisi nziza. Turi kumwe nawe buri gihe.</p>
+      <div class="grid grid-cols-2 gap-4 max-w-sm mx-auto md:mx-0">
+        <div class="bg-primary/5 p-4 rounded-2xl text-center border border-primary/20 hover:-translate-y-1 transition">
+          <p class="text-2xl font-black text-primary mb-1">10+</p>
+          <p class="text-xs font-bold text-slate-600">ABAKIRIYA BANYUZWE</p>
+        </div>
+        <div class="bg-primary/5 p-4 rounded-2xl text-center border border-primary/20 hover:-translate-y-1 transition">
+          <p class="text-2xl font-black text-primary mb-1">2</p>
+          <p class="text-xs font-bold text-slate-600">IMYAKA TUMAZE DUKORA </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact" class="bg-[#0b1120] text-slate-300 pt-20 pb-8 relative overflow-hidden">
+  
+  <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-primary/20 rounded-full filter blur-[120px] footer-glow"></div>
+    <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-blue-600/20 rounded-full filter blur-[120px] footer-glow" style="animation-delay: 2s;"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 md:px-6 relative z-10">
+    
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
+      
+      <div class="lg:col-span-4 anim-fade-up">
+        <a href="#" class="flex items-center gap-3 mb-6">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary to-primaryDark text-white flex items-center justify-center text-2xl shadow-lg shadow-primary/30 anim-float">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <div>
+            <h3 class="text-2xl font-black text-white leading-tight tracking-tight">CHANCE SHARE COMPANY </h3>
+            <p class="text-[10px] font-bold text-primary tracking-widest uppercase">LTD</p>
+          </div>
+        </a>
+        <p class="text-sm leading-relaxed text-slate-400 mb-8 max-w-sm">
+          Iyi ni website nziza yo kugura ibikoresho bya byubwubatsi mu Rwanda. Tubafitiye SIMA, AMAHOMBO, IMISUMARI,nibindi byinshi ku giciro cyiza cyane.
+        </p>
+        
+        <div class="flex gap-3">
+          <a href="#" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 hover:bg-primary hover:border-primary hover:text-white flex items-center justify-center transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/30">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 hover:bg-pink-500 hover:border-pink-500 hover:text-white flex items-center justify-center transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg hover:shadow-pink-500/30">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://wa.me/250788995481" target="_blank" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 hover:bg-[#25D366] hover:border-[#25D366] hover:text-white flex items-center justify-center transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg hover:shadow-[#25D366]/30">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-2 anim-fade-up stagger-1">
+        <h4 class="text-white font-bold mb-6 text-lg relative inline-block">
+          Menu
+          <span class="absolute -bottom-2 left-0 w-8 h-1 bg-primary rounded-full"></span>
+        </h4>
+        <ul class="space-y-4 text-sm font-medium">
+          <li><a href="#" class="text-slate-400 hover:text-primary transition flex items-center gap-2 group"><i class="fas fa-angle-right text-primary opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all"></i> Ahabanza</a></li>
+          <li><a href="#products" class="text-slate-400 hover:text-primary transition flex items-center gap-2 group"><i class="fas fa-angle-right text-primary opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all"></i> Ibikoresho</a></li>
+          <li><a href="#about" class="text-slate-400 hover:text-primary transition flex items-center gap-2 group"><i class="fas fa-angle-right text-primary opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all"></i> Amakuru Yacu</a></li>
+          <li><a href="#contact" class="text-slate-400 hover:text-primary transition flex items-center gap-2 group"><i class="fas fa-angle-right text-primary opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all"></i> Twandikire</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3 anim-fade-up stagger-2">
+        <h4 class="text-white font-bold mb-6 text-lg relative inline-block">
+          Twandikire
+          <span class="absolute -bottom-2 left-0 w-8 h-1 bg-primary rounded-full"></span>
+        </h4>
+        <div class="space-y-3">
+          <a href="tel:0788995481" class="footer-card flex items-center gap-4 bg-white/5 p-3.5 rounded-2xl border border-white/10 group">
+            <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center group-hover:scale-110 transition-transform">
+              <i class="fas fa-phone-alt"></i>
+            </div>
+            <div>
+              <p class="text-xs text-slate-400 font-medium">Duhamagare</p>
+              <p class="text-sm font-bold text-white group-hover:text-primary transition-colors">0788995481</p>
+            </div>
+          </a>
+          
+          <a href="mailto:mbarushimanac97@gmail.com" class="footer-card flex items-center gap-4 bg-white/5 p-3.5 rounded-2xl border border-white/10 group">
+            <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center group-hover:scale-110 transition-transform">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs text-slate-400 font-medium">Twandikire</p>
+              <p class="text-sm font-bold text-white group-hover:text-primary transition-colors truncate">mbarushimanac97@gmail.com</p>
+            </div>
+          </a>
+          
+          <a href="https://maps.google.com/?q=Nyagatare+City" target="_blank" class="footer-card flex items-center gap-4 bg-white/5 p-3.5 rounded-2xl border border-white/10 group">
+            <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center group-hover:scale-110 transition-transform">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div>
+              <p class="text-xs text-slate-400 font-medium">Aho duherereye</p>
+              <p class="text-sm font-bold text-white group-hover:text-primary transition-colors">Nyagatare City</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-3 anim-fade-up stagger-3">
+        <h4 class="text-white font-bold mb-6 text-lg relative inline-block">
+          Uburyo bwo Kwishyura
+          <span class="absolute -bottom-2 left-0 w-8 h-1 bg-primary rounded-full"></span>
+        </h4>
+        <div class="space-y-3 mb-6">
+          <div class="flex items-center gap-3 bg-white/5 p-3 rounded-xl border border-white/10 hover:bg-white/10 transition">
+            <div class="w-8 h-8 rounded-lg bg-yellow-500/20 text-yellow-400 flex items-center justify-center">
+              <i class="fas fa-mobile-alt"></i>
+            </div>
+            <span class="text-sm font-bold text-slate-300">MTN MoMo</span>
+          </div>
+          <div class="flex items-center gap-3 bg-white/5 p-3 rounded-xl border border-white/10 hover:bg-white/10 transition">
+            <div class="w-8 h-8 rounded-lg bg-red-500/20 text-red-400 flex items-center justify-center">
+              <i class="fas fa-mobile-alt"></i>
+            </div>
+            <span class="text-sm font-bold text-slate-300">Airtel Money</span>
+          </div>
+          <div class="flex items-center gap-3 bg-white/5 p-3 rounded-xl border border-white/10 hover:bg-white/10 transition">
+            <div class="w-8 h-8 rounded-lg bg-green-500/20 text-green-400 flex items-center justify-center">
+              <i class="fas fa-money-bill-wave"></i>
+            </div>
+            <span class="text-sm font-bold text-slate-300">Cash on delivery</span>
+          </div>
+        </div>
+
+        <div class="mt-8">
+          <p class="text-xs font-bold text-slate-400 mb-2">Iyandikishe ku makuru mashya</p>
+          <div class="relative group">
+            <input type="email" placeholder="Email yawe..." class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder-slate-500" />
+            <button class="absolute right-1 top-1 bottom-1 bg-primary hover:bg-primaryDark text-white px-3 rounded-lg transition-colors"><i class="fas fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium text-slate-500 anim-fade-up">
+      <p>&copy; 2026 <span class="text-white font-bold">CHANCE SHARE COMPANY LDT</span></p>
+      <p class="flex items-center gap-1">Yakorewe i Rubavu City <i class="fas fa-heart text-pink-500 mx-1 animate-pulse"></i> na <span class="text-white">KESSEN</span></p>
+    </div>
+  </div>
+</footer>
+
+<!-- WISHLIST SIDEBAR -->
+<div id="wishOverlay" onclick="toggleWishlist()" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[60] transition-opacity opacity-0"></div>
+<div id="wishSidebar" class="fixed top-0 right-0 bottom-0 w-full max-w-sm bg-white z-[70] transform translate-x-full transition-transform duration-300 ease-in-out shadow-2xl flex flex-col">
+  <div class="p-5 border-b border-slate-100 flex justify-between items-center bg-pink-50">
+    <h3 class="font-black text-lg text-dark"><i class="fas fa-heart text-pink-500 mr-2"></i> Ibyakunzwe (Wishlist)</h3>
+    <button onclick="toggleWishlist()" class="w-8 h-8 rounded-full bg-pink-200 text-pink-600 hover:bg-pink-500 hover:text-white flex items-center justify-center transition transform hover:rotate-90"><i class="fas fa-times"></i></button>
+  </div>
+  <div id="wishItems" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+</div>
+
+<!-- CART SIDEBAR -->
+<div id="cartOverlay" onclick="toggleCart()" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[60] transition-opacity opacity-0"></div>
+<div id="cartSidebar" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white z-[70] transform translate-x-full transition-transform duration-300 ease-in-out shadow-2xl flex flex-col">
+  <div class="p-5 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+    <h3 class="font-black text-lg text-dark"><i class="fas fa-shopping-cart text-primary mr-2"></i> Agatebo (Cart)</h3>
+    <button onclick="toggleCart()" class="w-8 h-8 rounded-full bg-slate-200 text-slate-600 hover:bg-red-100 hover:text-red-500 flex items-center justify-center transition transform hover:rotate-90"><i class="fas fa-times"></i></button>
+  </div>
+  
+  <div class="px-5 pt-4">
+    <p class="text-xs font-bold text-slate-500 mb-2" id="freeDeliveryText">Kugura ibindi kugira ngo ubone delivery yubuntu!</p>
+    <div class="w-full bg-slate-200 rounded-full h-2">
+      <div id="freeDeliveryBar" class="bg-primary h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+    </div>
+  </div>
+
+  <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+  
+  <div class="p-5 border-t border-slate-100 bg-slate-50">
+    <div class="flex justify-between items-center mb-2">
+      <span class="text-slate-500 font-bold text-sm">Igiciro cy'ibicuruzwa:</span>
+      <span class="text-lg font-bold text-dark" id="cartSubtotal">0 RWF</span>
+    </div>
+    <div class="flex justify-between items-center mb-4">
+      <span class="text-slate-500 font-bold text-sm">Delivery (Rubavu):</span>
+      <span class="text-sm font-bold text-green-600">Birahare (Free)</span>
+    </div>
+    <div class="flex justify-between items-center mb-6 pt-3 border-t border-slate-200">
+      <span class="text-slate-800 font-black">Igiciro cyose:</span>
+      <span class="text-2xl font-black text-primary" id="cartTotal">0 RWF</span>
+    </div>
+    <button onclick="openCheckout()" class="btn-primary w-full py-4 rounded-xl text-white font-black text-lg shadow-lg shadow-primary/30 flex justify-center items-center gap-2 transition-transform hover:-translate-y-1">
+      Komeza Wishyure <i class="fas fa-arrow-right"></i>
+    </button>
+  </div>
+</div>
+
+
+
+<!-- QUICK VIEW MODAL -->
+<div id="quickViewModal" class="hidden fixed inset-0 z-[80] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-white rounded-3xl w-full max-w-3xl shadow-2xl overflow-hidden modal-enter relative flex flex-col md:flex-row">
+    
+    <button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-red-100 hover:text-red-500 flex items-center justify-center transition"><i class="fas fa-times"></i></button>
+
+    <div class="w-full md:w-1/2 bg-slate-50 p-6 flex items-center justify-center relative">
+      <img id="qvImage" src="" class="w-full h-auto max-h-[400px] object-contain rounded-2xl mix-blend-multiply" />
+    </div>
+
+    <div class="w-full md:w-1/2 p-6 md:p-8 flex flex-col justify-center">
+      <p id="qvCategory" class="text-xs font-bold text-primary uppercase tracking-widest mb-2">Category</p>
+      <h2 id="qvName" class="text-2xl md:text-3xl font-black text-dark mb-2">Product Name</h2>
+      
+      <div class="flex items-center gap-2 mb-4">
+        <div class="flex text-accent text-sm">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+        </div>
+        <span class="text-xs font-bold text-slate-400">(4.8 / 5 - 124 Reviews)</span>
+      </div>
+
+      <p class="text-3xl font-black text-primary mb-4" id="qvPrice">0 RWF</p>
+      
+      <p class="text-sm text-slate-500 mb-6 leading-relaxed">Iki gicuruzwa ni icy'umwimerere cyane.Kanda buto hepfo ukiyongerereze mu gatebo.</p>
+      
+      <div class="mt-auto pt-6 border-t border-slate-100">
+        <div class="flex items-center gap-2 mb-4">
+          <i class="fas fa-check-circle text-green-500"></i>
+          <span id="qvStock" class="text-sm font-bold text-slate-600">Hari mu bubiko (10 pcs)</span>
+        </div>
+        <button onclick="addToCartFromQuickView()" class="btn-primary w-full py-4 rounded-xl text-white font-black text-lg shadow-lg shadow-primary/30 flex justify-center items-center gap-2">
+          <i class="fas fa-cart-plus"></i> Shyiramo mu Gatebo
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div id="checkoutModal" class="hidden fixed inset-0 z-[80] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-white rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden anim-scale">
+    <div class="bg-slate-50 p-6 border-b border-slate-100 flex justify-between items-center">
+      <h3 class="font-black text-xl text-dark">Kwishyura (Checkout)</h3>
+      <button onclick="closeCheckout()" class="text-slate-400 hover:text-red-500 transition transform hover:rotate-90"><i class="fas fa-times text-xl"></i></button>
+    </div>
+    <form id="checkoutForm" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+      <div>
+        <label class="text-xs font-bold text-slate-500 mb-1 block">Amazina yawe *</label>
+        <input required id="coName" type="text" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:border-primary bg-slate-50 focus:bg-white transition" placeholder="" />
+      </div>
+      <div>
+        <label class="text-xs font-bold text-slate-500 mb-1 block">Telefoni *</label>
+        <input required id="coPhone" type="tel" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:border-primary bg-slate-50 focus:bg-white transition" placeholder="078/9/2/3XXXXXXXXX" />
+      </div>
+      <div>
+        <label class="text-xs font-bold text-slate-500 mb-1 block">Aho uherereye *</label>
+        <input required id="coAddress" type="text" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:border-primary bg-slate-50 focus:bg-white transition" placeholder="XXXXXXX" />
+      </div>
+      
+      <div>
+        <label class="text-xs font-bold text-slate-500 mb-2 block">Uburyo bwo Kwishyura</label>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition">
+            <input type="radio" name="coPay" value="MTN MoMo" checked class="accent-primary" />
+            <span class="text-xs font-bold text-slate-600">MTN MoMo</span>
+          </label>
+          <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition">
+            <input type="radio" name="coPay" value="Airtel Money" class="accent-primary" />
+            <span class="text-xs font-bold text-slate-600">Airtel Money</span>
+          </label>
+          <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 col-span-2 transition">
+            <input type="radio" name="coPay" value="Cash" class="accent-primary" />
+            <span class="text-xs font-bold text-slate-600">Cash on delivery</span>
+          </label>
+        </div>
+      </div>
+      
+      <!-- 🔥 MOMO PAYMENT BOX (USSD PUSH) -->
+      <div id="momoPaymentBox" class="bg-yellow-50 border border-yellow-200 p-4 rounded-xl mt-4">
+        <p class="text-xs font-bold text-yellow-700 mb-2"><i class="fas fa-info-circle"></i> Icyitonderwa: Urasabwa kwishyura kuri iyi numero:</p>
+        <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-yellow-300">
+            <span class="font-black text-lg text-dark">216529(Jean Claude)</span>
+            <span class="text-xs font-bold text-slate-500">MTN MoMo Pay Code</span>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-2">Kanda buto yo kwishyura hepfo kugira ngo ujye kuri MoMo ukande <b>*182*8*1*216529#</b> cyangwa ukoreshe link y'ukwishyura.</p>
+        <button type="button" onclick="triggerMomoUSSD()" class="mt-2 w-full bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 rounded-lg transition text-sm shadow-md">
+            <i class="fas fa-mobile-alt mr-2"></i> Kanda hano Wishyure
+        </button>
+      </div>
+
+      <div class="bg-primary/5 p-4 rounded-xl border border-primary/20 mt-4">
+        <div class="flex justify-between font-bold text-sm mb-1 text-slate-600">
+          <span>Igiciro cyose:</span>
+          <span id="coTotal">0 RWF</span>
+        </div>
+        <p class="text-[10px] text-slate-400"></p>
+      </div>
+
+      <button type="submit" id="coSubmitBtn" class="btn-primary w-full py-4 rounded-xl text-white font-black text-lg shadow-lg shadow-primary/30 mt-4 flex justify-center items-center gap-2 transition-transform hover:-translate-y-1">
+        <i class="fas fa-check-circle"></i> Emeza Kugura no Kwishyura
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- TOAST BOX -->
+<div id="toastBox" class="fixed top-4 right-4 z-[100] flex flex-col gap-2"></div>
+<!-- WHATSAPP FLOATING BUTTON -->
+<a href="https://wa.me/250788995481?text=Muraho%20Ebenezer%20Shop,%20ndifuza%20gufata%20ibicuruzwa." target="_blank" class="fixed bottom-24 right-4 md:bottom-8 md:right-6 z-[90] w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-2xl shadow-[#25D366]/50 hover:scale-110 hover:bg-[#1ebd5b] transition-all duration-300 anim-float" title="Twandikire kuri WhatsApp">
+  <i class="fab fa-whatsapp text-3xl"></i>
+</a>
+
+<!-- ============================================================ -->
+<!-- FIREBASE & JAVASCRIPT LOGIC -->
+<!-- ============================================================ -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+  import { 
+    getFirestore, collection, onSnapshot, addDoc, serverTimestamp, query, orderBy, doc, setDoc
+  } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+  // ⚠️ SIMBUZA IZI NA ZAWE NYAYO
+ const firebaseConfig = {
+  apiKey: "AIzaSyBiGf8DgWxTbYnjoEl5egH2OwZGtIPoILI",
+  authDomain: "chances-share-ltd.firebaseapp.com",
+  projectId: "chances-share-ltd",
+  storageBucket: "chances-share-ltd.firebasestorage.app",
+  messagingSenderId: "228245470724",
+  appId: "1:228245470724:web:3206bb2c6adbe4b4843f51"
+};
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // ================= STATE =================
+  let allProducts = [];
+  let cart = JSON.parse(localStorage.getItem('chance_cart')) || [];
+  let wishlist = JSON.parse(localStorage.getItem('chance_wishlist')) || [];
+  let currentCategory = '';
+  let currentSearch = '';
+  let currentChatId = localStorage.getItem('chance_chance_id') || null;
+  let activeQuickViewId = null;
+
+  // ================= HELPERS =================
+  window.formatRWF = (n) => new Intl.NumberFormat('rw-RW',{style:'currency',currency:'RWF',maximumFractionDigits:0}).format(n || 0);
+
+  window.showToast = (msg, type='success') => {
+    const colors = { success:'bg-green-500', error:'bg-red-500', info:'bg-primary' };
+    const icons = { success:'check-circle', error:'times-circle', info:'info-circle' };
+    const el = document.createElement('div');
+    el.className = `${colors[type]||colors.success} text-white px-5 py-3 rounded-xl shadow-2xl text-sm font-bold flex items-center gap-3 anim-fade-up`;
+    el.innerHTML = `<i class="fas fa-${icons[type]||icons.success}"></i> ${msg}`;
+    document.getElementById('toastBox').appendChild(el);
+    setTimeout(()=>{ el.style.opacity='0'; setTimeout(()=>el.remove(),300); },3000);
+  };
+
+  window.escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+  // ================= LIVE CLOCK =================
+  function updateClock() {
+    const now = new Date();
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    const clockEl = document.getElementById('liveClock');
+    if(clockEl) clockEl.textContent = `${hours}:${minutes}:${seconds}`;
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  // ================= PRODUCTS =================
+  const productsRef = collection(db, "products");
+  onSnapshot(productsRef, (snap) => {
+    allProducts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    allProducts = allProducts.filter(p => p.name);
+    filterAndRender();
+  });
+
+  function filterAndRender() {
+    let filtered = allProducts;
+    if (currentCategory) filtered = filtered.filter(p => p.category === currentCategory);
+    if (currentSearch) filtered = filtered.filter(p => (p.name||'').toLowerCase().includes(currentSearch));
+    
+    renderProducts(filtered);
+  }
+
+  window.filterCategory = (cat) => {
+    currentCategory = cat;
+    
+    document.querySelectorAll('.cat-btn').forEach(b => {
+      if (b.textContent.trim() === (cat || 'Byose')) {
+        b.classList.replace('bg-white', 'bg-dark');
+        b.classList.replace('text-slate-600', 'text-white');
+        b.classList.replace('border-slate-200', 'border-dark');
+      } else {
+        b.classList.replace('bg-dark', 'bg-white');
+        b.classList.replace('text-white', 'text-slate-600');
+        b.classList.replace('border-dark', 'border-slate-200');
+      }
+    });
+    
+    filterAndRender();
+  };
+
+  const searchInputMobile = document.getElementById('searchInputMobile');
+  if(searchInputMobile) searchInputMobile.addEventListener('input', (e) => {
+    currentSearch = e.target.value.toLowerCase();
+    filterAndRender();
+  });
+
+  function renderProducts(prods) {
+    const grid = document.getElementById('productsGrid');
+    
+    if (prods.length === 0) {
+      grid.innerHTML = `
+        <div class="col-span-full text-center py-20 anim-fade-up">
+          <i class="fas fa-search text-5xl text-slate-300 mb-4 block"></i>
+          <p class="font-bold text-slate-500">Nta gicuruzwa kibonetse kuri iyi search.</p>
+        </div>
+      `;
+      return;
+    }
+
+    grid.innerHTML = prods.map((p, index) => {
+      const isWished = wishlist.find(w => w.id === p.id);
+      const inStock = p.stock > 0;
+      
+      return `
+      <div class="product-card bg-white rounded-2xl p-3 border border-slate-200 shadow-sm relative group anim-fade-up" style="animation-delay: ${0.05 * index}s">
+        
+        <button onclick="toggleWish('${p.id}')" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-white/80 backdrop-blur-sm shadow-md flex items-center justify-center transition hover:scale-110">
+          <i class="${isWished ? 'fas text-pink-500' : 'far text-slate-400'} fa-heart"></i>
+        </button>
+
+        <div class="aspect-square rounded-xl overflow-hidden bg-slate-100 relative mb-3 cursor-pointer" onclick="quickView('${p.id}')">
+          <img src="${p.image || 'https://via.placeholder.com/300'}" class="product-img w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">
+            <span class="bg-white text-dark px-4 py-2 rounded-full font-black text-sm shadow-xl transform translate-y-4 group-hover:translate-y-0 transition duration-300"><i class="fas fa-eye mr-2"></i>Reba</span>
+          </div>
+          ${!inStock ? '<div class="absolute top-2 left-2 bg-red-500 text-white px-2 py-1 rounded-md text-[10px] font-bold">Bishize</div>' : ''}
+        </div>
+        <div class="cursor-pointer" onclick="quickView('${p.id}')">
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">${p.category}</p>
+          <h3 class="font-bold text-dark text-sm truncate mb-2 group-hover:text-primary transition">${p.name}</h3>
+          <div class="flex justify-between items-end">
+            <p class="font-black text-primary text-lg">${formatRWF(p.price)}</p>
+            <button onclick="event.stopPropagation(); addToCart('${p.id}')" class="w-8 h-8 rounded-lg bg-primary/10 text-primary hover:bg-primary hover:text-white flex items-center justify-center transition-all transform hover:scale-110 product-action ${!inStock ? 'opacity-50 cursor-not-allowed' : ''}" ${!inStock ? 'disabled' : ''}>
+              <i class="fas fa-cart-plus text-sm"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    `}).join('');
+  }
+
+  // ================= QUICK VIEW LOGIC =================
+  window.quickView = (id) => {
+    const p = allProducts.find(x => x.id === id);
+    if(!p) return;
+    activeQuickViewId = id;
+
+    document.getElementById('qvImage').src = p.image || 'https://via.placeholder.com/400';
+    document.getElementById('qvCategory').textContent = p.category;
+    document.getElementById('qvName').textContent = p.name;
+    document.getElementById('qvPrice').textContent = formatRWF(p.price);
+    
+    const stockEl = document.getElementById('qvStock');
+    if(p.stock > 0) {
+      stockEl.innerHTML = `<i class="fas fa-check-circle text-green-500 mr-1"></i> Hari mu bubiko (${p.stock} pcs)`;
+      stockEl.className = 'text-sm font-bold text-green-600';
+    } else {
+      stockEl.innerHTML = `<i class="fas fa-times-circle text-red-500 mr-1"></i> Byashize mu bubiko`;
+      stockEl.className = 'text-sm font-bold text-red-500';
+    }
+
+    const addBtn = document.querySelector('#quickViewModal button[onclick="addToCartFromQuickView()"]');
+    if(p.stock <= 0) {
+      addBtn.disabled = true;
+      addBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      addBtn.innerHTML = '<i class="fas fa-ban"></i> Byashize';
+    } else {
+      addBtn.disabled = false;
+      addBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      addBtn.innerHTML = '<i class="fas fa-cart-plus"></i> Shyiramo mu Gatebo';
+    }
+
+    document.getElementById('quickViewModal').classList.remove('hidden');
+  };
+
+  window.closeQuickView = () => {
+    document.getElementById('quickViewModal').classList.add('hidden');
+    activeQuickViewId = null;
+  };
+
+  window.addToCartFromQuickView = () => {
+    if(activeQuickViewId) {
+      addToCart(activeQuickViewId);
+      closeQuickView();
+    }
+  };
+
+  // ================= WISHLIST LOGIC =================
+  window.toggleWishlist = () => {
+    document.getElementById('wishSidebar').classList.toggle('translate-x-full');
+    const overlay = document.getElementById('wishOverlay');
+    overlay.classList.toggle('hidden');
+    setTimeout(() => overlay.classList.toggle('opacity-0'), 10);
+  };
+
+  window.toggleWish = (id) => {
+    const product = allProducts.find(p => p.id === id);
+    if(!product) return;
+    
+    const index = wishlist.findIndex(w => w.id === id);
+    if (index > -1) {
+      wishlist.splice(index, 1);
+      showToast('Yakuwe mu byakunzwe');
+    } else {
+      wishlist.push(product);
+      showToast('Yashyizwe mu byakunzwe ❤️');
+    }
+    
+    localStorage.setItem('ebenezer_wishlist', JSON.stringify(wishlist));
+    renderWishlist();
+    filterAndRender();
+  };
+
+  function renderWishlist() {
+    const list = document.getElementById('wishItems');
+    const badge = document.getElementById('wishBadge');
+    
+    badge.textContent = wishlist.length;
+    if(wishlist.length > 0) badge.classList.remove('hidden');
+
+    if (wishlist.length === 0) {
+      list.innerHTML = `
+        <div class="text-center py-10 text-slate-400 font-bold empty-state anim-fade-up">
+          <i class="far fa-heart text-5xl mb-4 block text-slate-200"></i>
+          Nta kintu wabitse mu byakunzwe.
+        </div>
+      `;
+      return;
+    }
+
+    list.innerHTML = wishlist.map(c => `
+      <div class="flex items-center gap-3 bg-white p-3 rounded-xl border border-slate-100 relative group anim-fade-up">
+        <div class="w-16 h-16 rounded-lg overflow-hidden bg-slate-100 shrink-0">
+          <img src="${c.image || 'https://via.placeholder.com/100'}" class="w-full h-full object-cover" />
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-bold text-dark truncate">${c.name}</p>
+          <p class="text-xs font-black text-primary mt-1">${formatRWF(c.price)}</p>
+        </div>
+        <div class="flex flex-col gap-1">
+          <button onclick="addToCart('${c.id}')" class="w-8 h-8 rounded bg-primary/10 text-primary hover:bg-primary hover:text-white flex items-center justify-center transition"><i class="fas fa-cart-plus text-xs"></i></button>
+          <button onclick="toggleWish('${c.id}')" class="w-8 h-8 rounded bg-red-50 text-red-500 hover:bg-red-500 hover:text-white flex items-center justify-center transition"><i class="fas fa-trash text-xs"></i></button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ================= CART LOGIC =================
+  window.toggleCart = () => {
+    document.getElementById('cartSidebar').classList.toggle('translate-x-full');
+    const overlay = document.getElementById('cartOverlay');
+    overlay.classList.toggle('hidden');
+    setTimeout(() => overlay.classList.toggle('opacity-0'), 10);
+  };
+
+  window.addToCart = (id) => {
+    const product = allProducts.find(p => p.id === id);
+    if(!product) return;
+    if (product.stock === 0) return showToast('Iki gicuruzwa ntikiri mu bubiko.', 'error');
+
+    const existing = cart.find(c => c.id === id);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({ ...product, qty: 1 });
+    }
+    
+    saveCart();
+    showToast(`✅ ${product.name} yashyizwemo mu gatebo!`);
+  };
+
+  window.removeFromCart = (id) => {
+    cart = cart.filter(c => c.id !== id);
+    saveCart();
+  };
+
+  window.updateQty = (id, delta) => {
+    const item = cart.find(c => c.id === id);
+    if(!item) return;
+    
+    item.qty += delta;
+    if(item.qty <= 0) {
+      removeFromCart(id);
+    } else {
+      saveCart();
+    }
+  };
+
+  function saveCart() {
+    localStorage.setItem('ebenezer_cart', JSON.stringify(cart));
+    renderCart();
+  }
+
+  function renderCart() {
+    const list = document.getElementById('cartItems');
+    const totalEl = document.getElementById('cartTotal');
+    const subEl = document.getElementById('cartSubtotal');
+    const badge = document.getElementById('cartBadge');
+    const freeBar = document.getElementById('freeDeliveryBar');
+    const freeText = document.getElementById('freeDeliveryText');
+    
+    const totalQty = cart.reduce((s, c) => s + c.qty, 0);
+    badge.textContent = totalQty;
+
+    const FREE_LIMIT = 50000;
+    const currentTotal = cart.reduce((s, c) => s + (c.price * c.qty), 0);
+    
+    if(currentTotal >= FREE_LIMIT) {
+      freeText.innerHTML = `🎉 Murakoze! Ufite delivery yubuntu.`;
+      freeBar.style.width = '100%';
+      freeBar.classList.replace('bg-primary', 'bg-green-500');
+    } else if(currentTotal === 0) {
+      freeText.innerHTML = `Kugura ibicuruzwa kugira ngo ubone delivery yubuntu!`;
+      freeBar.style.width = '0%';
+      freeBar.classList.replace('bg-green-500', 'bg-primary');
+    } else {
+      const remaining = FREE_LIMIT - currentTotal;
+      freeText.innerHTML = `Ongeraho ${formatRWF(remaining)} kugira ngo ubone delivery yubuntu!`;
+      const percent = (currentTotal / FREE_LIMIT) * 100;
+      freeBar.style.width = `${percent}%`;
+      freeBar.classList.replace('bg-green-500', 'bg-primary');
+    }
+
+    if (cart.length === 0) {
+      list.innerHTML = `
+        <div class="text-center py-10 text-slate-400 font-bold empty-state anim-fade-up">
+          <i class="fas fa-shopping-basket text-5xl mb-4 block text-slate-200"></i>
+          Agatebo kawe karimo ubusa.
+        </div>
+      `;
+      totalEl.textContent = formatRWF(0);
+      subEl.textContent = formatRWF(0);
+      return;
+    }
+
+    list.innerHTML = cart.map(c => `
+      <div class="flex items-center gap-3 bg-white p-3 rounded-xl border border-slate-200 relative group anim-fade-up shadow-sm">
+        <div class="w-16 h-16 rounded-lg overflow-hidden bg-slate-100 shrink-0">
+          <img src="${c.image || 'https://via.placeholder.com/100'}" class="w-full h-full object-cover" />
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-bold text-dark truncate">${c.name}</p>
+          <p class="text-xs font-black text-primary mt-1">${formatRWF(c.price)}</p>
+          
+          <div class="flex items-center gap-3 mt-2">
+            <div class="flex items-center border border-slate-200 rounded-lg overflow-hidden">
+              <button onclick="updateQty('${c.id}', -1)" class="w-7 h-7 flex items-center justify-center bg-slate-50 hover:bg-slate-200 text-slate-600 transition"><i class="fas fa-minus text-[10px]"></i></button>
+              <span class="w-8 text-center text-xs font-bold">${c.qty}</span>
+              <button onclick="updateQty('${c.id}', 1)" class="w-7 h-7 flex items-center justify-center bg-slate-50 hover:bg-slate-200 text-slate-600 transition"><i class="fas fa-plus text-[10px]"></i></button>
+            </div>
+          </div>
+        </div>
+        <button onclick="removeFromCart('${c.id}')" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-red-50 text-red-500 hover:bg-red-500 hover:text-white flex items-center justify-center transition"><i class="fas fa-trash text-[10px]"></i></button>
+      </div>
+    `).join('');
+
+    totalEl.textContent = formatRWF(currentTotal);
+    subEl.textContent = formatRWF(currentTotal);
+  }
+
+  // ================= CHECKOUT & MOMO USSD LOGIC =================
+  window.openCheckout = () => {
+    if(cart.length === 0) return showToast('Agatebo kawe karimo ubusa. Shyiramo ibicuruzwa.', 'error');
+    toggleCart();
+    
+    const total = cart.reduce((s, c) => s + (c.price * c.qty), 0);
+    document.getElementById('coTotal').textContent = formatRWF(total);
+    document.getElementById('checkoutModal').classList.remove('hidden');
+
+    // 🟢 HANO: Kora USSD Push iyo umukiriya ahisemo MTN MoMo
+    document.querySelectorAll('input[name="coPay"]').forEach(radio => {
+      radio.addEventListener('change', (e) => {
+        const momoBox = document.getElementById('momoPaymentBox');
+        if (e.target.value === 'MTN MoMo') {
+          momoBox.classList.remove('hidden');
+        } else {
+          momoBox.classList.add('hidden');
+        }
+      });
+    });
+  };
+
+  window.closeCheckout = () => document.getElementById('checkoutModal').classList.add('hidden');
+
+  // 🔥 IYI NI YO NKURU YO GUKORA USSD PUSH (Frontend)
+  window.triggerMomoUSSD = () => {
+    const total = cart.reduce((s, c) => s + (c.price * c.qty), 0);
+    const ussdCode = '*182*8*1*216529#';
+    
+    // Kuri Android, gukoresha tel: cyangwa se ubutumwa
+    // Turakoresha window.location kugira ngo dufungure dialer (Niba ari telefone)
+    // Cyangwa se tukerekana message
+    if (/Android|iPhone/i.test(navigator.userAgent)) {
+        window.location.href = `tel:${encodeURIComponent(ussdCode)}`;
+    } else {
+        alert(`Urasabwa kwishyura ${formatRWF(total)} kuri MoMo Pay Code: 216529\n\nKanda *182*8*1*216529# kuri telefone yawe.`);
+    }
+  };
+
+  document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const payMethod = document.querySelector('input[name="coPay"]:checked').value;
+    const total = cart.reduce((s, c) => s + (c.price * c.qty), 0);
+
+    if (payMethod === 'MTN MoMo') {
+      // 📌 Kora USSD Push (Guhuza na API yawe ya MoMo cyangwa ukoreshe code ya USSD)
+      showToast('Turi kuguhuza na MoMo...', 'info');
+      
+      setTimeout(() => {
+        // 🟢 HANO: Koresha *182*8*1*1629789# kuri telefone yawe
+        const ussdCode = '*182*8*1*1629789#';
+        
+        if (/Android|iPhone/i.test(navigator.userAgent)) {
+            window.location.href = `tel:${encodeURIComponent(ussdCode)}`;
+        } else {
+            alert(`Urasabwa kwishyura ${formatRWF(total)} kuri MoMo Pay Code: 1629789\n\nKanda *182*8*1*1629789# kuri telefone yawe.`);
+        }
+        
+        // Nyuma y'uko umukiriya yishyuye (Tuvuge ko yamaze), emeza order
+        setTimeout(() => {
+          submitOrderToFirebase(payMethod);
+        }, 2000);
+        
+      }, 1500);
+
+    } else {
+      // Niba ari Cash cyangwa Airtel, kora order isanzwe
+      submitOrderToFirebase(payMethod);
+    }
+  });
+
+  async function submitOrderToFirebase(payMethod) {
+    const btn = document.getElementById('coSubmitBtn');
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Turi kohereza...';
+    btn.disabled = true;
+
+    const name = document.getElementById('coName').value.trim();
+    const phone = document.getElementById('coPhone').value.trim();
+    const address = document.getElementById('coAddress').value.trim();
+    
+    const total = cart.reduce((s, c) => s + (c.price * c.qty), 0);
+    const orderData = {
+      customerName: name,
+      customerPhone: phone,
+      address: address,
+      paymentMethod: payMethod,
+      items: cart.map(c => ({ id: c.id, name: c.name, price: c.price, qty: c.qty })),
+      total: total,
+      status: 'pending',
+      momoCode: '1629789',
+      createdAt: serverTimestamp()
+    };
+
+    try {
+      await addDoc(collection(db, "orders"), orderData);
+      
+      cart = [];
+      saveCart();
+      
+      showToast('🎉 Murakoze! Order yawe yoherejwe. Turakuhamagara vuba.');
+      closeCheckout();
+      document.getElementById('checkoutForm').reset();
+      
+    } catch(err) {
+      console.error(err);
+      showToast('Habaye ikibazo mu kohereza order: ' + err.message, 'error');
+    } finally {
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+    }
+  }
+
+  // ================= CHAT LOGIC =================
+  window.toggleChat = () => {
+    const chat = document.getElementById('chatSidebar');
+    chat.classList.toggle('translate-y-[150%]');
+    chat.classList.toggle('translate-y-0');
+  };
+
+  async function ensureChatSession() {
+    if (currentChatId) return;
+    
+    const chatRef = doc(collection(db, "chats"));
+    currentChatId = chatRef.id;
+    localStorage.setItem('ebenezer_chat_id', currentChatId);
+    
+    await setDoc(chatRef, {
+      userName: 'Umukiriya',
+      userEmail: 'guest@ebenezer.com',
+      lastMessage: 'Nta butumwa',
+      lastAt: serverTimestamp()
+    });
+  }
+
+  document.getElementById('chatForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if(!text) return;
+    
+    input.value = '';
+    await ensureChatSession();
+
+    try {
+      await addDoc(collection(db, "chats", currentChatId, "messages"), {
+        text,
+        sender: 'client',
+        createdAt: serverTimestamp()
+      });
+      await updateChatMeta(text);
+    } catch(err) {
+      console.error(err);
+      showToast('Ubutumwa ntibwatumwe: ' + err.message, 'error');
+    }
+  });
+
+  async function updateChatMeta(text) {
+    if(!currentChatId) return;
+    const chatRef = doc(db, "chats", currentChatId);
+    await setDoc(chatRef, {
+      lastMessage: text,
+      lastAt: serverTimestamp()
+    }, { merge: true });
+  }
+
+  function listenMessages() {
+    if (!currentChatId) return;
+    const q = query(collection(db, "chats", currentChatId, "messages"), orderBy("createdAt", "asc"));
+    onSnapshot(q, (snap) => {
+      const msgs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      const container = document.getElementById('chatMessages');
+      
+      if(msgs.length === 0) return;
+
+      container.innerHTML = msgs.map(m => `
+        <div class="chat-bubble ${m.sender === 'admin' ? 'bg-primary text-white ml-auto rounded-br-sm' : 'bg-white text-slate-600 border border-slate-200 mr-auto rounded-bl-sm'} p-3 rounded-2xl text-xs shadow-sm max-w-[85%] anim-fade-up">
+          ${escapeHtml(m.text || '')}
+        </div>
+      `).join('');
+      container.scrollTop = container.scrollHeight;
+    });
+  }
+
+  // ================= INIT =================
+  document.addEventListener('DOMContentLoaded', () => {
+    renderCart();
+    renderWishlist();
+    ensureChatSession();
+    listenMessages();
+  });
+
+</script>
+
+</body>
+</html>
