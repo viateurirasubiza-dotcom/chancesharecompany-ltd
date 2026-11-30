@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Dashboard — CHANCE SHARE LTD</title>
+
+<!-- PWA MANIFEST -->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0ea5e9">
+
+<!-- Kuri iPhone (iOS) -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CHANCE SHARE LTD">
+<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/5968/5968872.png">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: { primary: '#0ea5e9', dark: '#0f172a', accent: '#f59e0b', purple: '#8b5cf6', pink: '#ec4899' },
+      fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+    }
+  }
+}
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+  /* Animations */
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInScale { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+  @keyframes slideInRight { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+  @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  @keyframes blob { 0% { transform: translate(0px, 0px) scale(1); } 33% { transform: translate(30px, -50px) scale(1.1); } 66% { transform: translate(-20px, 20px) scale(0.9); } 100% { transform: translate(0px, 0px) scale(1); } }
+  @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+  @keyframes bgText { 0% { transform: scale(1) translateY(0); opacity: 0.02; filter: blur(4px); } 50% { transform: scale(1.05) translateY(-10px); opacity: 0.06; filter: blur(2px); } 100% { transform: scale(1) translateY(0); opacity: 0.02; filter: blur(4px); } }
+  @keyframes cardGlow { 0%, 100% { box-shadow: 0 0 30px rgba(14, 165, 233, 0.1); border-color: rgba(255, 255, 255, 0.2); } 50% { box-shadow: 0 0 50px rgba(14, 165, 233, 0.3); border-color: rgba(14, 165, 233, 0.4); } }
+  @keyframes orbitText { from { transform: rotate(0deg) translateX(300px) rotate(0deg); } to { transform: rotate(360deg) translateX(300px) rotate(-360deg); } }
+
+  .anim-fade-up { animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+  .anim-scale { animation: fadeInScale 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+  .anim-slide { animation: slideInRight 0.4s ease forwards; opacity: 0; }
+  .anim-shake { animation: shake 0.4s ease; }
+  .anim-blob { animation: blob 7s infinite; }
+  .anim-gradient { background-size: 200% 200%; animation: gradientShift 5s ease infinite; }
+  .anim-bg-text { animation: bgText 6s ease-in-out infinite; }
+  .card-animated { animation: cardGlow 4s ease-in-out infinite; }
+  .anim-float { animation: float 3s ease-in-out infinite; }
+  
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+
+  /* Global Styles */
+  body { font-family: 'Inter', sans-serif; overflow-x: hidden; background-color: #f4f7fb; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #f1f5f9; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+  .sidebar-link { border-left: 3px solid transparent; transition: all 0.2s ease; }
+  .sidebar-link.active { background: rgba(14,165,233,.1); color: #0ea5e9; border-left-color: #0ea5e9; font-weight: 700; }
+  .sidebar-link:hover:not(.active) { background: rgba(14,165,233,.05); transform: translateX(5px); }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeInUp 0.4s ease; }
+
+  .modal-overlay { background: rgba(15,23,42,.6); backdrop-filter: blur(8px); }
+  input, select, textarea { transition: all 0.3s ease; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: #0ea5e9; box-shadow: 0 0 0 4px rgba(14,165,233,.15); }
+
+  /* Buttons */
+  .btn-add { background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%); color: white; padding: 10px 24px; border-radius: 12px; font-weight: 800; font-size: 14px; box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4); transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; border: none; cursor: pointer; }
+  .btn-add:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(14, 165, 233, 0.6); filter: brightness(1.1); }
+  .btn-save { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 14px 24px; border-radius: 12px; font-weight: 800; font-size: 15px; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4); transition: all 0.3s ease; display: flex; justify-content: center; align-items: center; gap: 10px; width: 100%; border: none; cursor: pointer; margin-top: 10px; }
+  .btn-save:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(16, 185, 129, 0.6); filter: brightness(1.1); }
+  .btn-save:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  /* Upload Area */
+  .upload-area { border: 2px dashed #cbd5e1; transition: all 0.3s; background: #f8fafc; cursor: pointer; border-radius: 20px; }
+  .upload-area:hover { border-color: #0ea5e9; background: #f0f9ff; transform: scale(1.01); }
+  .upload-area.has-image { border-color: #10b981; border-style: solid; background: #fff; }
+  .upload-area.uploading { pointer-events: none; opacity: 0.7; border-color: #0ea5e9; }
+
+  /* Cards */
+  .stat-card { transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); position: relative; overflow: hidden; }
+  .stat-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 20px 40px -10px rgba(14,165,233,.2); }
+
+  .text-gradient { background: linear-gradient(135deg, #0ea5e9, #8b5cf6); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .btn-primary { background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%); }
+  .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+  #app { display: none; }
+  .loader { border: 4px solid #e2e8f0; border-top: 4px solid #0ea5e9; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: auto; }
+  .empty-state { padding: 4rem 1rem; text-align: center; color: #94a3b8; font-weight: 700; }
+  .empty-state i { font-size: 3rem; color: #e2e8f0; margin-bottom: 1rem; display: block; }
+
+  /* Orbiting Text & Dots */
+  .orbit-text { position: absolute; top: 50%; left: 50%; font-size: 1rem; font-weight: 900; letter-spacing: 0.3em; color: rgba(14, 165, 233, 0.8); white-space: nowrap; text-shadow: 0 0 10px rgba(14, 165, 233, 0.8), 0 0 20px rgba(14, 165, 233, 0.5); animation: orbitText 25s linear infinite; pointer-events: none; z-index: 5; }
+  .dot { position: absolute; top: 50%; left: 50%; border-radius: 50%; margin: -6px 0 0 -6px; pointer-events: none; z-index: 4; }
+  .dot-1 { width: 10px; height: 10px; background: #0ea5e9; box-shadow: 0 0 15px #0ea5e9; animation: orbitText 15s linear infinite; }
+  .dot-2 { width: 8px; height: 8px; background: #8b5cf6; box-shadow: 0 0 15px #8b5cf6; animation: orbitText 12s linear infinite reverse; animation-delay: -5s; }
+  .dot-3 { width: 6px; height: 6px; background: #f59e0b; box-shadow: 0 0 15px #f59e0b; animation: orbitText 18s linear infinite; animation-delay: -10s; }
+
+  /* Mobile Fixes */
+  @media (max-width: 768px) {
+    .mobile-hide { display: none; }
+    .mobile-card { display: block; padding: 1rem; border-bottom: 1px solid #f1f5f9; }
+    .desktop-table { display: none; }
+    .mobile-table { display: block; }
+  }
+</style>
+</head>
+
+<body class="text-slate-800">
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="fixed inset-0 z-[60] bg-slate-900 overflow-y-auto flex items-center justify-center p-4 transition-opacity duration-500 font-sans">
+  <canvas id="particleCanvas" class="absolute inset-0 z-0 pointer-events-none"></canvas>
+  <div class="absolute inset-0 flex items-center justify-center overflow-hidden pointer-events-none z-0">
+    <h1 class="text-[15vw] font-black text-white/5 whitespace-nowrap tracking-tighter select-none">CHANCE SHARE LTD</h1>
+  </div>
+  <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="absolute -top-[10%] -left-[10%] w-[40vw] h-[40vw] bg-primary/30 rounded-full mix-blend-screen filter blur-[100px] anim-blob"></div>
+    <div class="absolute top-[20%] -right-[10%] w-[35vw] h-[35vw] bg-purple/30 rounded-full mix-blend-screen filter blur-[100px] anim-blob" style="animation-delay: 2s;"></div>
+    <div class="absolute -bottom-[20%] left-[20%] w-[45vw] h-[45vw] bg-pink/20 rounded-full mix-blend-screen filter blur-[100px] anim-blob" style="animation-delay: 4s;"></div>
+  </div>
+  <div class="absolute top-6 left-1/2 -translate-x-1/2 z-20">
+    <div class="bg-white/10 backdrop-blur-md border border-white/20 text-primary font-black px-6 py-2 rounded-full shadow-lg flex items-center gap-3 anim-float">
+      <i class="far fa-clock text-xl"></i>
+      <span id="liveClock" class="text-xl tracking-wider">--:--:--</span>
+    </div>
+  </div>
+
+  <div class="relative z-10 my-auto">
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
+      <div class="relative w-full h-full">
+        <div class="dot dot-1"></div><div class="dot dot-2"></div><div class="dot dot-3"></div>
+      </div>
+    </div>
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0 overflow-visible">
+      <div class="relative w-full h-full flex items-center justify-center">
+        <div class="orbit-text">CHANCE SHARE LTD</div>
+      </div>
+    </div>
+
+    <div class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-[2.5rem] shadow-2xl max-w-md w-full p-8 md:p-12 relative z-10 card-animated">
+      <div class="text-center mb-10">
+        <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-tr from-primary to-blue-500 flex items-center justify-center text-3xl text-white shadow-xl shadow-primary/40 mb-6 anim-gradient">
+          <i class="fas fa-bolt"></i>
+        </div>
+        <h1 class="text-3xl font-black text-white tracking-tight">CHANCE SHARE <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-400">LTD</span></h1>
+        <p class="text-slate-300 text-sm mt-2 font-medium">Murakaza neza mu bucuruzi bwawe</p>
+      </div>
+      
+      <form id="adminLoginForm" class="space-y-5">
+        <div class="anim-fade-up stagger-1">
+          <label class="text-xs font-bold text-slate-300 mb-2 block uppercase tracking-wider">Email</label>
+          <div class="relative group">
+            <i class="fas fa-envelope absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors text-lg"></i>
+            <input required id="adEmail" type="email" placeholder="chance@shareltd.com" class="w-full pl-12 pr-5 py-4 rounded-2xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:bg-white/10 focus:border-primary/50 transition-all font-medium" />
+          </div>
+        </div>
+        <div class="anim-fade-up stagger-2">
+          <label class="text-xs font-bold text-slate-300 mb-2 block uppercase tracking-wider">Ijambo ry'ibanga</label>
+          <div class="relative group">
+            <i class="fas fa-lock absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors text-lg"></i>
+            <input required id="adPassword" type="password" placeholder="••••••••" class="w-full pl-12 pr-12 py-4 rounded-2xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:bg-white/10 focus:border-primary/50 transition-all font-medium" />
+          </div>
+        </div>
+        <div class="flex justify-end anim-fade-up stagger-2">
+          <button type="button" onclick="handleForgetPassword()" class="text-xs font-bold text-primary hover:text-blue-400 transition-colors">Wibagiwe Ijambo ry'Ibanga?</button>
+        </div>
+        <div id="loginError" class="hidden text-red-400 text-xs font-bold text-center bg-red-400/10 py-3 rounded-xl border border-red-400/20 anim-shake">
+          <i class="fas fa-exclamation-circle mr-1"></i> <span id="loginErrorMsg">Email cyangwa password sibyo!</span>
+        </div>
+        <button type="submit" id="loginBtn" class="w-full justify-center py-4 rounded-2xl text-base font-black tracking-wide text-white shadow-xl shadow-primary/20 hover:shadow-primary/40 transition-all transform hover:-translate-y-1 bg-gradient-to-r from-primary to-blue-600 anim-fade-up stagger-3 mt-2">
+          <i class="fas fa-sign-in-alt mr-2"></i> Injira muri Sisitemu
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" class="flex min-h-screen">
+  
+  <!-- SIDEBAR -->
+  <aside id="sidebar" class="fixed left-0 top-0 bottom-0 w-64 bg-white border-r border-slate-200 z-40 flex flex-col transform -translate-x-full md:translate-x-0 transition-transform duration-300">
+    <div class="flex items-center gap-3 px-6 h-20 border-b border-slate-100 shrink-0">
+      <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white font-bold shadow-lg shadow-primary/30">
+        <i class="fas fa-bolt"></i>
+      </div>
+      <div>
+        <span class="font-black text-dark text-base tracking-tight block">CHANCE SHARE <span class="text-primary">LTD</span></span>
+        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Admin Panel</span>
+      </div>
+    </div>
+    
+    <nav class="flex-1 overflow-y-auto py-4 text-sm font-medium">
+      <p class="px-6 text-[10px] uppercase tracking-widest text-slate-400 font-bold mb-2">Main</p>
+      <a href="#" data-panel="overview" class="sidebar-link active flex items-center gap-3 px-6 py-3 text-slate-600"><i class="fas fa-chart-pie w-5 text-center"></i> Dashboard</a>
+      <a href="index.html" target="_blank" class="sidebar-link flex items-center gap-3 px-6 py-3 text-green-600 font-bold bg-green-50 hover:bg-green-100 transition">
+        <i class="fas fa-external-link-alt w-5 text-center"></i> Reba Website
+      </a>
+      <p class="px-6 text-[10px] uppercase tracking-widest text-slate-400 font-bold mt-6 mb-2">Ubucuruzi</p>
+      <a href="#" data-panel="products" class="sidebar-link flex items-center gap-3 px-6 py-3 text-slate-600"><i class="fas fa-box-open w-5 text-center"></i> Ibicuruzwa <span id="badgeProducts" class="ml-auto bg-primary/10 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full">0</span></a>
+      <a href="#" data-panel="orders" class="sidebar-link flex items-center gap-3 px-6 py-3 text-slate-600"><i class="fas fa-shopping-bag w-5 text-center"></i> Orders <span id="badgeOrders" class="ml-auto bg-accent/10 text-accent text-[10px] font-bold px-2 py-0.5 rounded-full">0</span></a>
+      <a href="#" data-panel="inventory" class="sidebar-link flex items-center gap-3 px-6 py-3 text-slate-600"><i class="fas fa-warehouse w-5 text-center"></i> Ububiko</a>
+      <p class="px-6 text-[10px] uppercase tracking-widest text-slate-400 font-bold mt-6 mb-2">Abantu</p>
+      <a href="#" data-panel="users" class="sidebar-link flex items-center gap-3 px-6 py-3 text-slate-600"><i class="fas fa-users w-5 text-center"></i> Abakoresha <span id="badgeUsers" class="ml-auto bg-purple-100 text-purple-600 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span></a>
+      <p class="px-6 text-[10px] uppercase tracking-widest text-slate-400 font-bold mt-6 mb-2">Sisitemu</p>
+      <a href="#" data-panel="settings" class="sidebar-link flex items-center gap-3 px-6 py-3 text-slate-600"><i class="fas fa-cog w-5 text-center"></i> Igenamiterere</a>
+      <a href="#" data-panel="profile" class="sidebar-link flex items-center gap-3 px-6 py-3 text-slate-600"><i class="fas fa-user-circle w-5 text-center"></i> Profil Yanjye</a>
+    </nav>
+
+    <div class="border-t border-slate-100 p-4 shrink-0">
+      <button onclick="handleLogout()" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-red-50 hover:bg-red-100 text-red-500 text-sm font-black transition">
+        <i class="fas fa-sign-out-alt"></i> Sohoka
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="flex-1 md:ml-64 flex flex-col min-h-screen relative w-full overflow-hidden">
+    
+    <!-- HEADER -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-slate-200 h-20 flex items-center justify-between px-4 md:px-6 sticky top-0 z-30 shrink-0">
+      <div class="flex items-center gap-3 md:gap-4">
+        <button onclick="toggleSidebar()" class="md:hidden text-slate-600 w-10 h-10 rounded-xl hover:bg-slate-100 transition flex items-center justify-center"><i class="fas fa-bars text-lg"></i></button>
+        <div>
+          <h1 id="pageTitle" class="font-black text-dark text-lg tracking-tight">Dashboard</h1>
+          <p id="pageSubtitle" class="text-xs font-medium text-slate-400 hidden md:block">Murakaza neza!</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 md:gap-4">
+        <div class="relative hidden sm:block group">
+          <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm group-focus-within:text-primary transition"></i>
+          <input id="globalSearch" placeholder="Shakisha..." class="pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm w-48 lg:w-64 bg-slate-50 focus:bg-white transition-all font-medium" />
+        </div>
+        <div class="relative">
+          <button onclick="toggleNotif()" class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 relative transition shadow-sm flex items-center justify-center hover:scale-105">
+            <i class="fas fa-bell"></i>
+            <span id="notifDot" class="hidden absolute top-2 right-2 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white animate-ping"></span>
+            <span id="notifDot2" class="hidden absolute top-2 right-2 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white"></span>
+          </button>
+          <div id="notifDropdown" class="hidden absolute right-0 mt-3 w-72 md:w-80 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden anim-fade-up z-50">
+            <div class="px-5 py-4 border-b border-slate-50 flex justify-between items-center bg-slate-50/50">
+              <span class="font-bold text-sm text-dark">Amatangazo</span>
+            </div>
+            <div id="notifList" class="max-h-72 overflow-y-auto text-sm">
+              <div class="px-5 py-6 text-center text-xs text-slate-400 font-bold">Nta matangazo mashya</div>
+            </div>
+          </div>
+        </div>
+
+        <div onclick="switchPanel('profile')" class="flex items-center gap-3 cursor-pointer p-1.5 rounded-2xl hover:bg-slate-100 transition pr-3 group">
+          <div class="w-10 h-10 rounded-full border border-slate-200 bg-slate-50 overflow-hidden flex items-center justify-center shrink-0">
+             <img id="topAvatarImg" src="" class="w-full h-full object-cover hidden" />
+             <span id="topAvatarText" class="font-black text-slate-400">A</span>
+          </div>
+          <div class="hidden md:block text-left">
+            <p class="text-sm font-bold text-dark group-hover:text-primary transition truncate max-w-[120px]" id="topName">Admin</p>
+            <p class="text-[10px] font-bold text-slate-400">Super Admin</p>
+          </div>
+          <i class="fas fa-chevron-down text-slate-400 text-xs hidden md:block group-hover:text-primary transition"></i>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 p-4 md:p-6 overflow-x-hidden w-full">
+
+      <!-- OVERVIEW -->
+      <section id="panel-overview" class="panel active">
+        <div class="mb-6 anim-fade-up">
+          <h1 class="text-2xl md:text-3xl font-black text-dark">👋 Murakaza neza, <span class="text-primary" id="dashName">Admin</span> ✨</h1>
+          <p class="text-xs md:text-sm font-bold text-slate-400 mt-2"><i class="fas fa-sun text-accent mr-1"></i> Mwirwe - <span id="dashDate">Kuwa mbere, 30 Ugushyingo 2026</span></p>
+        </div>
+
+        <div class="bg-gradient-to-r from-primary/10 to-white rounded-3xl p-5 md:p-6 border border-primary/20 mb-6 anim-fade-up stagger-2 flex flex-col md:flex-row items-center md:items-start gap-6 shadow-sm hover:shadow-md transition">
+          <div class="w-24 h-24 md:w-28 md:h-28 rounded-full border-4 border-white shadow-lg overflow-hidden shrink-0 bg-slate-100 flex items-center justify-center relative">
+            <img id="dashProfileImg" src="" class="w-full h-full object-cover hidden" />
+            <span id="dashProfileLetter" class="text-4xl font-black text-slate-400">A</span>
+          </div>
+          <div class="text-center md:text-left flex-1">
+            <h2 class="text-2xl font-black text-dark" id="dashFullName">Admin</h2>
+            <div class="flex flex-wrap justify-center md:justify-start items-center gap-3 mt-2 text-sm font-bold text-slate-500">
+              <span class="flex items-center gap-1"><i class="fas fa-id-badge text-primary"></i> ADM-<span id="dashAdminId">001</span></span>
+              <span class="flex items-center gap-1"><i class="fas fa-envelope text-slate-400"></i> <span id="dashEmail">admin@ebenezer.com</span></span>
+              <span class="bg-primary/10 text-primary px-3 py-1 rounded-lg text-xs"><i class="fas fa-shield-alt mr-1"></i> Super Admin</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-6 anim-fade-up stagger-3">
+          <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-green-100 text-green-600 flex items-center justify-center">
+                <i class="fas fa-globe"></i>
+              </div>
+              <div>
+                <p class="text-sm font-bold text-dark">Reba Website ya Abakiriya</p>
+                <p class="text-xs text-slate-500">Fungura urupapuro urwo abakiriya bakoreramo.</p>
+              </div>
+            </div>
+            <a href="index.html" target="_blank" class="px-4 py-2 bg-green-500 hover:bg-green-600 text-white font-bold text-xs rounded-lg transition">
+              Fungura <i class="fas fa-external-link-alt ml-1"></i>
+            </a>
+          </div>
+        </div>
+
+        <button onclick="switchPanel('products')" class="w-full bg-gradient-to-r from-primary to-blue-600 hover:from-blue-600 hover:to-primary text-white font-black text-sm md:text-base py-4 rounded-2xl shadow-xl shadow-primary/30 transition-all transform hover:-translate-y-1 mb-8 flex items-center justify-center gap-3 anim-fade-up stagger-3">
+          <i class="fas fa-plus-circle text-xl"></i> Ongeramo Igicuruzwa Gishya
+        </button>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-8">
+          <div class="stat-card bg-white rounded-3xl p-5 border border-slate-100 anim-fade-up stagger-1 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-green-100 text-green-600 flex items-center justify-center mb-3"><i class="fas fa-money-bill-wave"></i></div>
+            <p class="text-xs font-bold text-slate-500 mb-1">Amafaranga yose</p>
+            <p class="text-xl font-black text-dark" id="stRevenue">0 RWF</p>
+          </div>
+          <div class="stat-card bg-white rounded-3xl p-5 border border-slate-100 anim-fade-up stagger-2 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mb-3"><i class="fas fa-shopping-bag"></i></div>
+            <p class="text-xs font-bold text-slate-500 mb-1">Orders zose</p>
+            <p class="text-xl font-black text-dark" id="stOrders">0</p>
+          </div>
+          <div class="stat-card bg-white rounded-3xl p-5 border border-slate-100 anim-fade-up stagger-3 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center mb-3"><i class="fas fa-users"></i></div>
+            <p class="text-xs font-bold text-slate-500 mb-1">Abakoresha</p>
+            <p class="text-xl font-black text-dark" id="stUsers">0</p>
+          </div>
+          <div class="stat-card bg-white rounded-3xl p-5 border border-slate-100 anim-fade-up stagger-4 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center mb-3"><i class="fas fa-box"></i></div>
+            <p class="text-xs font-bold text-slate-500 mb-1">Ibicuruzwa</p>
+            <p class="text-xl font-black text-dark" id="stProducts">0</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="panel-profile" class="panel">
+        <div class="bg-primary/5 border border-primary/20 rounded-2xl p-4 mb-6 flex items-start gap-3 anim-fade-up">
+          <i class="fas fa-info-circle text-primary mt-0.5 text-lg"></i>
+          <div>
+            <p class="text-sm font-bold text-dark">Guhindura amakuru yawe</p>
+            <p class="text-xs text-slate-500 mt-1">Ushobora guhindura amazina, telefoni, n'ifoto yawe. Ibyo uhinduye bizajya bigaragara kuri Dashboard.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-100 shadow-sm text-center mb-6 anim-fade-up stagger-1">
+          <div class="relative w-28 h-28 mx-auto mb-4 group cursor-pointer" onclick="document.getElementById('profileImgFile').click()">
+            <div class="w-full h-full rounded-full border-4 border-white shadow-xl overflow-hidden bg-slate-100 flex items-center justify-center relative z-10">
+              <img id="profileImgPreview" src="" class="w-full h-full object-cover hidden" />
+              <span id="profileImgLetter" class="text-4xl font-black text-slate-400">A</span>
+            </div>
+            <div class="absolute inset-0 bg-primary/20 rounded-full opacity-0 group-hover:opacity-100 transition z-0 flex items-center justify-center">
+              <i class="fas fa-camera text-white text-2xl"></i>
+            </div>
+            <div class="absolute bottom-0 right-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center shadow-lg border-2 border-white group-hover:scale-110 transition z-20">
+              <i class="fas fa-camera text-xs"></i>
+            </div>
+            <input type="file" id="profileImgFile" accept="image/*" class="hidden" onchange="handleProfileImageUpload(event)" />
+          </div>
+          
+          <h3 class="font-black text-2xl text-dark" id="profileName">Admin</h3>
+          <p class="text-sm text-slate-500 font-medium" id="profileEmail">admin@ebenezer.com</p>
+          <span class="inline-block mt-2 bg-primary/10 text-primary px-3 py-1 rounded-lg text-xs font-bold"><i class="fas fa-shield-alt mr-1"></i> Super Admin</span>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-100 shadow-sm mb-6 anim-fade-up stagger-2">
+          <h3 class="font-black text-lg text-dark mb-4"><i class="fas fa-edit text-primary mr-2"></i> Hindura Umwirondoro</h3>
+          <form id="profileForm" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="text-xs font-bold text-slate-500 mb-1.5 block uppercase tracking-wide">Amazina</label>
+                <input required id="profName" type="text" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-medium bg-slate-50 focus:bg-white transition" placeholder="Nka: John Doe" />
+              </div>
+              <div>
+                <label class="text-xs font-bold text-slate-500 mb-1.5 block uppercase tracking-wide">Telefoni</label>
+                <input id="profPhone" type="tel" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-medium bg-slate-50 focus:bg-white transition" placeholder="+250 788 000 000" />
+              </div>
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-500 mb-1.5 block uppercase tracking-wide">Email (Ntihinduka)</label>
+              <input disabled id="profEmail" type="email" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-medium bg-slate-100 cursor-not-allowed" />
+            </div>
+            <button type="submit" id="saveProfileBtn" class="btn-add w-full justify-center py-3 mt-2">
+              <i class="fas fa-save mr-2"></i> Bika Impinduka
+            </button>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-100 shadow-sm anim-fade-up stagger-3">
+          <h3 class="font-black text-lg text-dark mb-4"><i class="fas fa-lock text-primary mr-2"></i> Hindura Ijambo ry'Ibanga</h3>
+          <div class="space-y-4">
+            <button onclick="resetPassword()" class="btn-primary text-white px-5 py-3 rounded-xl text-sm font-bold w-full shadow-lg shadow-primary/30 transition-all hover:-translate-y-0.5">
+              <i class="fas fa-envelope mr-2"></i> Ohereza Email yo Guhindura Ijambo ry'Ibanga
+            </button>
+            <p class="text-xs text-center text-slate-400 mt-2">Tuzakwohereza email yo guhindura ijambo ry'ibanga kuri <b id="profEmailText">admin@ebenezer.com</b>.</p>
+          </div>
+        </div>
+
+        <button onclick="handleLogout()" class="w-full mt-6 py-3 bg-red-50 hover:bg-red-100 text-red-500 rounded-2xl text-sm font-black transition md:hidden">
+          <i class="fas fa-sign-out-alt mr-2"></i> Sohoka
+        </button>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section id="panel-products" class="panel">
+        <div class="bg-white rounded-3xl border border-slate-100 overflow-hidden anim-fade-up shadow-sm">
+          <div class="p-4 md:p-5 border-b border-slate-100 flex flex-col md:flex-row gap-4 justify-between items-start md:items-center bg-slate-50/50">
+            <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+              <div class="relative w-full sm:w-64">
+                <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input id="productSearch" placeholder="Shakisha ibicuruzwa..." class="pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm w-full font-medium" />
+              </div>
+              <select id="productCatFilter" class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-slate-600 w-full sm:w-auto">
+                <option value="">Ibyiciro byose</option>
+                <!-- Categories will be loaded dynamically -->
+              </select>
+            </div>
+            <div class="flex gap-2 w-full md:w-auto">
+              <button onclick="openProductModal()" class="btn-add flex-1 md:flex-none justify-center">
+                <i class="fas fa-plus-circle"></i> Ongeramo
+              </button>
+            </div>
+          </div>
+          <div class="overflow-x-auto w-full">
+            <table class="w-full text-sm min-w-[600px]">
+              <thead class="bg-white text-slate-400 text-[11px] uppercase tracking-wider border-b border-slate-100">
+                <tr>
+                  <th class="text-left px-6 py-4 font-black">Igicuruzwa</th>
+                  <th class="text-left px-6 py-4 font-black hidden md:table-cell">Icyiciro</th>
+                  <th class="text-left px-6 py-4 font-black">Igiciro</th>
+                  <th class="text-left px-6 py-4 font-black hidden md:table-cell">Stock</th>
+                  <th class="text-right px-6 py-4 font-black">Ibikorwa</th>
+                </tr>
+              </thead>
+              <tbody id="productTable" class="divide-y divide-slate-50"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ORDERS -->
+      <section id="panel-orders" class="panel">
+        <div class="bg-white rounded-3xl border border-slate-100 overflow-hidden anim-fade-up shadow-sm">
+          <div class="p-4 md:p-5 border-b border-slate-100 flex flex-col sm:flex-row gap-3 justify-between items-start sm:items-center bg-slate-50/50">
+            <h3 class="font-black text-dark text-base">Orders zose</h3>
+            <select id="orderStatusFilter" class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-slate-600 w-full sm:w-auto">
+              <option value="">Status yose</option>
+              <option value="pending">Pending</option>
+              <option value="processing">Processing</option>
+              <option value="shipped">Shipped</option>
+              <option value="delivered">Delivered</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          
+          <!-- DESKTOP VIEW -->
+          <div class="hidden md:block overflow-x-auto w-full">
+            <table class="w-full text-sm min-w-[800px]">
+              <thead class="bg-white text-slate-400 text-[11px] uppercase tracking-wider border-b border-slate-100">
+                <tr>
+                  <th class="text-left px-6 py-4 font-black">#</th>
+                  <th class="text-left px-6 py-4 font-black">Umukiriya</th>
+                  <th class="text-left px-6 py-4 font-black">Ibicuruzwa (Items)</th>
+                  <th class="text-left px-6 py-4 font-black">Total</th>
+                  <th class="text-left px-6 py-4 font-black">Status</th>
+                  <th class="text-right px-6 py-4 font-black">Ibikorwa</th>
+                </tr>
+              </thead>
+              <tbody id="orderTable" class="divide-y divide-slate-50"></tbody>
+            </table>
+          </div>
+
+          <!-- MOBILE VIEW (Cards) -->
+          <div id="orderMobileList" class="md:hidden divide-y divide-slate-100"></div>
+        </div>
+      </section>
+
+      <!-- INVENTORY -->
+      <section id="panel-inventory" class="panel">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-6">
+          <div class="bg-white rounded-3xl p-5 md:p-6 border border-slate-100 anim-scale stagger-1 shadow-sm hover:shadow-md transition">
+            <p class="text-sm font-bold text-slate-500 mb-1">Stock yose</p>
+            <p class="text-2xl md:text-3xl font-black text-dark" id="invTotal">0</p>
+          </div>
+          <div class="bg-white rounded-3xl p-5 md:p-6 border border-slate-100 anim-scale stagger-2 shadow-sm hover:shadow-md transition">
+            <p class="text-sm font-bold text-slate-500 mb-1">Bishize</p>
+            <p class="text-2xl md:text-3xl font-black text-red-500" id="invOut">0</p>
+          </div>
+          <div class="bg-white rounded-3xl p-5 md:p-6 border border-slate-100 anim-scale stagger-3 shadow-sm hover:shadow-md transition">
+            <p class="text-sm font-bold text-slate-500 mb-1">Stock nkeya (&lt;5)</p>
+            <p class="text-2xl md:text-3xl font-black text-accent" id="invLow">0</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-3xl border border-slate-100 overflow-hidden anim-fade-up shadow-sm">
+          <div class="overflow-x-auto w-full">
+            <table class="w-full text-sm min-w-[600px]">
+              <thead class="bg-white text-slate-400 text-[11px] uppercase tracking-wider border-b border-slate-100">
+                <tr>
+                  <th class="text-left px-6 py-4 font-black">Igicuruzwa</th>
+                  <th class="text-left px-6 py-4 font-black">Stock</th>
+                  <th class="text-left px-6 py-4 font-black">Status</th>
+                  <th class="text-right px-6 py-4 font-black">Hindura</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTable" class="divide-y divide-slate-50"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- USERS -->
+      <section id="panel-users" class="panel">
+        <div class="bg-white rounded-3xl border border-slate-100 overflow-hidden anim-fade-up shadow-sm">
+          <div class="overflow-x-auto w-full">
+            <table class="w-full text-sm min-w-[600px]">
+              <thead class="bg-white text-slate-400 text-[11px] uppercase tracking-wider border-b border-slate-100">
+                <tr>
+                  <th class="text-left px-6 py-4 font-black">Amazina</th>
+                  <th class="text-left px-6 py-4 font-black">Email</th>
+                  <th class="text-left px-6 py-4 font-black">Telefoni</th>
+                  <th class="text-right px-6 py-4 font-black">Ibikorwa</th>
+                </tr>
+              </thead>
+              <tbody id="userTable" class="divide-y divide-slate-50"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="panel-settings" class="panel">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+          <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-100 anim-fade-up shadow-sm">
+            <h3 class="font-black text-base mb-6 text-dark flex items-center gap-2"><i class="fas fa-store text-primary bg-primary/10 p-2 rounded-lg"></i> Amakuru y'urubuga</h3>
+            <div class="space-y-5">
+              <div>
+                <label class="text-xs font-bold text-slate-500 mb-1.5 block uppercase tracking-wide">Izina ry'urubuga</label>
+                <input id="setSiteName" value="CHANCE SHARE LTD" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-medium bg-slate-50 focus:bg-white transition" />
+              </div>
+              <div>
+                <label class="text-xs font-bold text-slate-500 mb-1.5 block uppercase tracking-wide">Email</label>
+                <input id="setEmail" value="info@ebenezer.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-medium bg-slate-50 focus:bg-white transition" />
+              </div>
+              <div>
+                <label class="text-xs font-bold text-slate-500 mb-1.5 block uppercase tracking-wide">Telefoni</label>
+                <input id="setPhone" value="+250 788 000 000" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-medium bg-slate-50 focus:bg-white transition" />
+              </div>
+              <button onclick="saveSettings()" id="saveSettingsBtn" class="btn-primary text-white px-5 py-3 rounded-xl text-sm font-bold w-full mt-4 shadow-lg shadow-primary/30 transition-all hover:-translate-y-0.5">Bika Impinduka</button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-100 anim-fade-up stagger-2 shadow-sm">
+            <h3 class="font-black text-base mb-6 text-dark flex items-center gap-2"><i class="fas fa-credit-card text-primary bg-primary/10 p-2 rounded-lg"></i> Uburyo bwo kwishyura</h3>
+            <div class="space-y-4">
+              <label class="flex items-center justify-between p-4 border border-slate-200 rounded-2xl cursor-pointer hover:bg-slate-50 transition">
+                <span class="text-sm font-bold flex items-center gap-3"><i class="fas fa-mobile-alt text-yellow-500 text-lg"></i> MTN MoMo</span>
+                <input type="checkbox" id="payMomo" checked class="w-5 h-5 accent-primary" />
+              </label>
+              <label class="flex items-center justify-between p-4 border border-slate-200 rounded-2xl cursor-pointer hover:bg-slate-50 transition">
+                <span class="text-sm font-bold flex items-center gap-3"><i class="fas fa-mobile-alt text-red-500 text-lg"></i> Airtel Money</span>
+                <input type="checkbox" id="payAirtel" checked class="w-5 h-5 accent-primary" />
+              </label>
+              <label class="flex items-center justify-between p-4 border border-slate-200 rounded-2xl cursor-pointer hover:bg-slate-50 transition">
+                <span class="text-sm font-bold flex items-center gap-3"><i class="fas fa-money-bill text-green-600 text-lg"></i> Cash on delivery</span>
+                <input type="checkbox" id="payCash" checked class="w-5 h-5 accent-primary" />
+              </label>
+              <button onclick="saveSettings()" class="btn-primary text-white px-5 py-3 rounded-xl text-sm font-bold w-full mt-4 shadow-lg shadow-primary/30 transition-all hover:-translate-y-0.5">Bika Uburyo</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div id="toastBox" class="fixed top-4 right-4 md:top-6 md:right-6 z-[100] space-y-3"></div>
+
+<!-- ============================================================ -->
+<!-- 🟢 HANO NI HO BUTO YA DOWNLOAD APP YASHYIZWE (FLOATING BUTTON) -->
+<!-- ============================================================ -->
+<button id="installAppBtn" class="fixed bottom-6 right-6 z-[90] w-16 h-16 rounded-full bg-gradient-to-tr from-primary to-blue-500 text-white shadow-2xl shadow-primary/50 hover:scale-110 transition-transform flex items-center justify-center group cursor-pointer" title="Download App">
+  <i class="fas fa-download text-2xl group-hover:animate-bounce"></i>
+</button>
+<!-- ============================================================ -->
+
+<!-- PRODUCT MODAL -->
+<div id="productModal" class="hidden fixed inset-0 z-[70] modal-overlay flex items-center justify-center p-4">
+  <div class="bg-white rounded-[2rem] max-w-lg w-full p-6 md:p-8 max-h-[90vh] overflow-y-auto anim-scale shadow-2xl relative">
+    <button onclick="closeModal('productModal')" class="absolute top-4 right-4 md:top-6 md:right-6 w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-red-100 hover:text-red-500 transition flex items-center justify-center"><i class="fas fa-times"></i></button>
+    
+    <div class="mb-6 mt-2">
+      <h3 class="font-black text-xl md:text-2xl text-dark tracking-tight" id="modalTitle">Ongeramo <span class="text-gradient">Igicuruzwa</span></h3>
+      <p class="text-xs md:text-sm font-medium text-slate-500 mt-1">Ibi bizajya kuri website ako kanya.</p>
+    </div>
+
+    <form id="productForm" class="space-y-4 md:space-y-5">
+      <input type="hidden" id="pfEditId" />
+      <div>
+        <label class="text-xs font-bold text-slate-700 mb-2 block uppercase tracking-wide">Ifoto y'igicuruzwa</label>
+        <div id="uploadArea" class="upload-area rounded-2xl p-4 md:p-6 flex flex-col items-center justify-center relative overflow-hidden" onclick="document.getElementById('pfImageFile').click()">
+          <!-- HANO: Nakuyemo capture="environment" kugira ngo uhitemo Camera cyangwa Gallery -->
+          <input type="file" id="pfImageFile" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
+          <div id="uploadPlaceholder" class="text-center">
+            <div class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto mb-2 md:mb-3"><i class="fas fa-cloud-upload-alt text-xl md:text-2xl"></i></div>
+            <p class="text-sm font-bold text-slate-700">Kanda hano uvuze ifoto</p>
+            <p class="text-[11px] text-slate-400 mt-1">JPG, PNG, WEBP — max 5MB</p>
+          </div>
+          <div id="uploadProgress" class="hidden w-full">
+            <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+              <div id="uploadProgressBar" class="bg-primary h-2.5 rounded-full transition-all duration-300" style="width:0%"></div>
+            </div>
+            <p id="uploadProgressText" class="text-xs font-bold text-primary text-center mt-2">0%</p>
+          </div>
+          <img id="imagePreview" class="hidden w-full h-40 md:h-48 object-contain rounded-xl" />
+          <button type="button" id="removeImageBtn" onclick="event.stopPropagation(); removeUploadedImage();" class="hidden absolute top-3 right-3 w-8 h-8 rounded-full bg-red-500 text-white flex items-center justify-center shadow-lg hover:bg-red-600 transition z-10"><i class="fas fa-times text-xs"></i></button>
+        </div>
+      </div>
+
+      <div>
+        <label class="text-xs font-bold text-slate-700 mb-1.5 block uppercase tracking-wide">Izina ry'igicuruzwa *</label>
+        <input required id="pfName" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-medium bg-slate-50 focus:bg-white transition" placeholder="Urugero: iPhone 15 Pro" />
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="text-xs font-bold text-slate-700 mb-1.5 block uppercase tracking-wide">Icyiciro *</label>
+          <select id="pfCategory" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 bg-slate-50 focus:bg-white transition">
+            <option>Amabati</option><option>Imisumari</option><option>Amahombo</option><option>Fera beto</option><option>SIMA</option><option>Amarangi</option><option>Ibyuma byo gusudira</option>
+            <!-- New categories will be added here -->
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-700 mb-1.5 block uppercase tracking-wide">Igiciro (RWF) *</label>
+          <input required id="pfPrice" type="number" min="0" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-medium bg-slate-50 focus:bg-white transition" placeholder="150000" />
+        </div>
+      </div>
+
+      <div>
+        <label class="text-xs font-bold text-slate-700 mb-1.5 block uppercase tracking-wide">Stock *</label>
+        <input required id="pfStock" type="number" min="0" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-medium bg-slate-50 focus:bg-white transition" placeholder="10" />
+      </div>
+
+      <div class="pt-2">
+        <button type="submit" id="saveBtn" class="btn-save w-full py-3 md:py-4">
+          <i class="fas fa-save text-base md:text-lg"></i> Bika Igicuruzwa
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ================== FIREBASE & CLOUDINARY =================== -->
+<!-- ============================================================ -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+  import { 
+    getFirestore, collection, getDocs, addDoc, deleteDoc, doc, updateDoc, 
+    onSnapshot, query, orderBy, serverTimestamp, getDoc, setDoc 
+  } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+  import { 
+    getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, 
+    updateProfile, sendPasswordResetEmail 
+  } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBiGf8DgWxTbYnjoEl5egH2OwZGtIPoILI",
+  authDomain: "chances-share-ltd.firebaseapp.com",
+  projectId: "chances-share-ltd",
+  storageBucket: "chances-share-ltd.firebasestorage.app",
+  messagingSenderId: "228245470724",
+  appId: "1:228245470724:web:3206bb2c6adbe4b4843f51"
+};
+
+  // ☁️ CLOUDINARY CONFIG
+  const CLOUDINARY_CLOUD_NAME = "xklbckfu";
+  const CLOUDINARY_UPLOAD_PRESET = "chance_shareltd";
+  const CLOUDINARY_URL = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth(app);
+
+  // ============================================================
+  // 📱 PWA (DOWNLOAD APP) LOGIC — YUZUYE KANDI IKORA NEZA
+  // ============================================================
+  let deferredPrompt;
+  const installBtn = document.getElementById('installAppBtn');
+
+  // 1. Reba niba App isanzwe iri gukora nka App (Standalone) cyangwa yarashyizweho mbere
+  function checkAppStatus() {
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+    
+    if (isStandalone) {
+      // Niba iri gukora nka App, hisha buto
+      if (installBtn) installBtn.classList.add('hidden');
+    } else {
+      // Niba itarashyizweho, reka buto igaragare
+      if (installBtn) installBtn.classList.remove('hidden');
+    }
+  }
+
+  // 2. Iyo browser yiteguye kohereza prompt yo gushyiraho app
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    
+    // Hisha buto niba app isanzwe iri gukora nka standalone
+    if (!window.matchMedia('(display-mode: standalone)').matches) {
+      if (installBtn) installBtn.classList.remove('hidden');
+    }
+  });
+
+  // 3. Iyo user amaze gushyiraho app (Install)
+  window.addEventListener('appinstalled', () => {
+    if (installBtn) installBtn.classList.add('hidden');
+    localStorage.setItem('ebenezer_app_installed', 'true'); // Bika ko yarashyizweho
+    deferredPrompt = null;
+    console.log('PWA was installed');
+  });
+
+  // 4. Iyo urubuga rufungutse, reba niba app yarashyizweho mbere cyangwa iracyakora
+  window.addEventListener('load', () => {
+    checkAppStatus();
+  });
+
+  // 5. Kanda buto ya Install (Ikorera kuri Android na iPhone)
+  if (installBtn) {
+    installBtn.addEventListener('click', async () => {
+      // Reba niba ari iPhone (iOS)
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      
+      if (isIOS) {
+        // Kuri iPhone, tubwira umukoresha uko yakoresha Safari
+        alert("Kuri iPhone, kanda buto ya 'Share' (ikimenyetso cy'akazu gafite umwambi werekeza hejuru) iri muri Safari, hanyuma uhitemo 'Add to Home Screen' kugira ngo ubone app kuri phone yawe.");
+        return;
+      }
+
+      // Kuri Android cyangwa Mudasobwa (Chrome)
+      if (!deferredPrompt) {
+        alert("Kanda 'Menu' (utuzu dutatu) hejuru iburyo h'incamake ya browser, hanyuma uhitemo 'Install App' cyangwa 'Add to Home Screen' kugira ngo ubone app.");
+        return;
+      }
+      
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      console.log(`User response to the install prompt: ${outcome}`);
+      
+      if (outcome === 'accepted') {
+        localStorage.setItem('ebenezer_app_installed', 'true');
+      }
+      
+      deferredPrompt = null;
+      installBtn.classList.add('hidden');
+    });
+  }
+
+  // 6. Kwandikisha Service Worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW registration failed', err));
+    });
+  }
+  // ============================================================
+
+  // ============================================================
+  // ⏰ ISAHa YIKORERA (LIVE CLOCK)
+  // ============================================================
+  function startLiveClock() {
+    const clockEl = document.getElementById('liveClock');
+    if (!clockEl) return;
+
+    function update() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      clockEl.textContent = `${h}:${m}:${s}`;
+    }
+
+    update(); 
+    setInterval(update, 1000); 
+  }
+  startLiveClock();
+
+  // ================= STATE =================
+  let products = [];
+  let orders = [];
+  let users = [];
+  let currentUploadedImage = null;
+  let charts = {};
+  let editingProductId = null;
+  let unsubProducts = null;
+  let unsubOrders = null;
+  let unsubUsers = null;
+  let isUploading = false;
+
+  // ================= HELPERS =================
+  window.formatRWF = (n) => new Intl.NumberFormat('rw-RW',{style:'currency',currency:'RWF',maximumFractionDigits:0}).format(n || 0);
+  window.formatDate = (ts) => {
+    if(!ts) return '-';
+    const d = ts.toDate ? ts.toDate() : new Date(ts);
+    return d.toLocaleDateString('rw-RW', { day:'2-digit', month:'short', year:'numeric' });
+  };
+
+  window.showToast = (msg, type='success') => {
+    const colors = { success:'bg-green-500', error:'bg-red-500', info:'bg-primary' };
+    const icons = { success:'check-circle', error:'times-circle', info:'info-circle' };
+    const el = document.createElement('div');
+    el.className = `${colors[type]||colors.success} text-white px-5 md:px-6 py-2 md:py-3 rounded-xl shadow-2xl text-xs md:text-sm font-bold flex items-center gap-3 anim-slide`;
+    el.innerHTML = `<i class="fas fa-${icons[type]||icons.success}"></i> ${msg}`;
+    document.getElementById('toastBox').appendChild(el);
+    setTimeout(()=>{ el.style.opacity='0'; setTimeout(()=>el.remove(),300); },3500);
+  };
+
+  window.openModal = (id) => document.getElementById(id).classList.remove('hidden');
+  window.closeModal = (id) => document.getElementById(id).classList.add('hidden');
+  window.toggleSidebar = () => document.getElementById('sidebar').classList.toggle('-translate-x-full');
+  window.toggleNotif = () => document.getElementById('notifDropdown').classList.toggle('hidden');
+
+  function escapeHtml(s) {
+    return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+
+  // ============================================================
+  // ☁️ CLOUDINARY UPLOAD (HANO HARI UGUKEMURA IKIBAZO CYA IPHONE)
+  // ============================================================
+  
+  // Iyi function ihindura ifoto iyo ari nini cyangwa ifite format itemewe (nka HEIC) ikayigabanya
+  async function compressImage(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = (event) => {
+        const img = new Image();
+        img.src = event.target.result;
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const MAX_WIDTH = 1000; // Ubugari ntarengwa
+          const MAX_HEIGHT = 1000; // Uburebure ntarengwa
+          let width = img.width;
+          let height = img.height;
+
+          // Gabanya ingano niba ari nini cyane
+          if (width > height) {
+            if (width > MAX_WIDTH) {
+              height *= MAX_WIDTH / width;
+              width = MAX_WIDTH;
+            }
+          } else {
+            if (height > MAX_HEIGHT) {
+              width *= MAX_HEIGHT / height;
+              height = MAX_HEIGHT;
+            }
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          
+          // Hindura ifoto mu buryo bwa JPEG (compress)
+          canvas.toBlob((blob) => {
+            if (blob) {
+              // Dukora File nshya
+              const newFile = new File([blob], file.name.replace(/\.[^/.]+$/, "") + ".jpg", {
+                type: 'image/jpeg',
+                lastModified: Date.now(),
+              });
+              resolve(newFile);
+            } else {
+              reject(new Error('Ntibyakunze guhindura ifoto'));
+            }
+          }, 'image/jpeg', 0.8); // 0.8 ni quality (80%)
+        };
+        img.onerror = () => reject(new Error('Ifoto ntiyazamuwe neza'));
+      };
+      reader.onerror = () => reject(new Error('Ntibyakunze gusoma ifoto'));
+    });
+  }
+
+  async function uploadToCloudinary(file) {
+    // 1. Banza uhindure ifoto (compress) kugira ngo ibe JPEG nto
+    const compressedFile = await compressImage(file);
+    
+    // 2. Noneho yohereza kuri Cloudinary
+    const fd = new FormData();
+    fd.append('file', compressedFile); // Koresha iyi file nshya
+    fd.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', CLOUDINARY_URL, true);
+
+      xhr.upload.onprogress = (e) => {
+        if (e.lengthComputable) {
+          const pct = Math.round((e.loaded / e.total) * 100);
+          const bar = document.getElementById('uploadProgressBar');
+          const txt = document.getElementById('uploadProgressText');
+          if (bar) bar.style.width = pct + '%';
+          if (txt) txt.textContent = pct + '%';
+        }
+      };
+
+      xhr.onload = () => {
+        try {
+          const res = JSON.parse(xhr.responseText);
+          if (xhr.status >= 200 && xhr.status < 300 && res.secure_url) {
+            resolve(res.secure_url);
+          } else {
+            const errorMsg = res.error?.message || 'Cloudinary upload yanze';
+            reject(new Error(errorMsg));
+          }
+        } catch (err) {
+          reject(new Error('Ntibyakunze gusoma response ya Cloudinary'));
+        }
+      };
+
+      xhr.onerror = () => reject(new Error('Network error kuri Cloudinary'));
+      xhr.send(fd);
+    });
+  }
+
+  // ============================================================
+  // AUTH & FORGET PASSWORD
+  // ============================================================
+  document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('loginBtn');
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Turi kwinjira...';
+    btn.disabled = true;
+
+    const em = document.getElementById('adEmail').value.trim();
+    const pw = document.getElementById('adPassword').value;
+
+    try {
+      await signInWithEmailAndPassword(auth, em, pw);
+    } catch (err) {
+      const errorBox = document.getElementById('loginError');
+      const errorMsg = document.getElementById('loginErrorMsg');
+      const messages = {
+        'auth/user-not-found': 'Nta konti ibonetse kuri iyi email.',
+        'auth/wrong-password': 'Ijambo ry\'ibanga sibyo.',
+        'auth/invalid-email': 'Email ntabwo ari yo.',
+        'auth/invalid-credential': 'Email cyangwa password sibyo.',
+        'auth/too-many-requests': 'Wagerageje kenshi. Tegereza gato.',
+      };
+      errorMsg.textContent = messages[err.code] || 'Habaye ikibazo. Ongera ugerageze.';
+      errorBox.classList.remove('hidden');
+      errorBox.classList.add('anim-shake');
+      setTimeout(()=>errorBox.classList.remove('anim-shake'), 500);
+    } finally {
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+    }
+  });
+
+  window.handleForgetPassword = async () => {
+    const email = document.getElementById('adEmail').value.trim();
+    if (!email) return showToast('Shyiramo Email yawe mbere.', 'error');
+    try {
+      await sendPasswordResetEmail(auth, email);
+      showToast('✅ Email yoherejwe! Reba inbox yawe.', 'success');
+    } catch (error) {
+      showToast('Ntibyakunze kohereza: ' + error.message, 'error');
+    }
+  };
+
+  window.handleLogout = async () => {
+    if(!confirm('Uraizeza gusohoka muri sisitemu?')) return;
+    try { await signOut(auth); location.reload(); }
+    catch(e) { showToast('Ntibyakunze gusohoka', 'error'); }
+  };
+
+  onAuthStateChanged(auth, (user) => {
+    if(user) {
+      document.getElementById('loginScreen').style.opacity = '0';
+      setTimeout(()=>{
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('app').style.display = 'flex';
+        initApp();
+        loadProfileData(user);
+      }, 600);
+    } else {
+      document.getElementById('loginScreen').style.display = 'flex';
+      document.getElementById('loginScreen').style.opacity = '1';
+      document.getElementById('app').style.display = 'none';
+    }
+  });
+
+  // ================= PROFILE LOAD =================
+  function loadProfileData(user) {
+    const name = user.displayName || 'Admin';
+    const email = user.email;
+    const initial = (name || email || 'A')[0].toUpperCase();
+
+    document.getElementById('topName').textContent = name;
+    const topImg = document.getElementById('topAvatarImg');
+    const topText = document.getElementById('topAvatarText');
+
+    document.getElementById('dashName').textContent = name;
+    document.getElementById('dashFullName').textContent = name;
+    document.getElementById('dashEmail').textContent = email;
+    
+    document.getElementById('profileName').textContent = name;
+    document.getElementById('profileEmail').textContent = email;
+    document.getElementById('profName').value = name;
+    document.getElementById('profEmail').value = email;
+    document.getElementById('profEmailText').textContent = email;
+    
+    const adminId = 'ADM-' + Math.floor(1000 + Math.random() * 9000);
+    document.getElementById('dashAdminId').textContent = adminId;
+
+    if (user.photoURL) {
+      topImg.src = user.photoURL;
+      topImg.classList.remove('hidden');
+      topText.classList.add('hidden');
+
+      document.getElementById('dashProfileImg').src = user.photoURL;
+      document.getElementById('dashProfileImg').classList.remove('hidden');
+      document.getElementById('dashProfileLetter').classList.add('hidden');
+
+      document.getElementById('profileImgPreview').src = user.photoURL;
+      document.getElementById('profileImgPreview').classList.remove('hidden');
+      document.getElementById('profileImgLetter').classList.add('hidden');
+    } else {
+      topImg.classList.add('hidden');
+      topText.classList.remove('hidden');
+      topText.textContent = initial;
+
+      document.getElementById('dashProfileImg').classList.add('hidden');
+      document.getElementById('dashProfileLetter').classList.remove('hidden');
+      document.getElementById('dashProfileLetter').textContent = initial;
+
+      document.getElementById('profileImgPreview').classList.add('hidden');
+      document.getElementById('profileImgLetter').classList.remove('hidden');
+      document.getElementById('profileImgLetter').textContent = initial;
+    }
+  }
+
+  // ================= UPDATE PROFILE & AVATAR =================
+  document.getElementById('profileForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('saveProfileBtn');
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Turi kubika...';
+    btn.disabled = true;
+
+    const user = auth.currentUser;
+    const newName = document.getElementById('profName').value.trim();
+
+    try {
+      if (user) {
+        await updateProfile(user, { displayName: newName });
+        showToast('✅ Umwirondoro wahinduwe!');
+        loadProfileData(user);
+      }
+    } catch (error) {
+      console.error(error);
+      showToast('Ntibyakunze kubika: ' + error.message, 'error');
+    } finally {
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+    }
+  });
+
+  window.handleProfileImageUpload = async (event) => {
+    const file = event.target.files[0];
+    if(!file) return;
+    if(!file.type.startsWith('image/')) return showToast('Dossiya itari ifoto!', 'error');
+    if(file.size > 5 * 1024 * 1024) return showToast('Ifoto ni nini cyane (Max 5MB)', 'error');
+
+    showToast('Turi kuzamura ifoto...', 'info');
+    try {
+      const url = await uploadToCloudinary(file);
+      const user = auth.currentUser;
+      if (user) {
+        await updateProfile(user, { photoURL: url });
+        showToast('✅ Ifoto yahinduwe!');
+        loadProfileData(user);
+      }
+    } catch (err) {
+      console.error(err);
+      showToast('Ifoto ntiyazamuwe: ' + err.message, 'error');
+    } finally {
+      event.target.value = '';
+    }
+  };
+
+  // ================= RESET PASSWORD =================
+  window.resetPassword = async () => {
+    const user = auth.currentUser;
+    if (!user || !user.email) return showToast('Nta email ibonetse', 'error');
+    if(!confirm('Uraizeza kohereza email yo guhindura ijambo ry\'ibanga kuri ' + user.email + '?')) return;
+    
+    try {
+      await sendPasswordResetEmail(auth, user.email);
+      showToast('✅ Email yoherejwe! Reba inbox yawe.');
+    } catch (error) {
+      console.error(error);
+      showToast('Ntibyakunze kohereza: ' + error.message, 'error');
+    }
+  };
+
+  // ================= NAVIGATION =================
+  const PANEL_TITLES = {
+    overview:['Dashboard','Incamake y\'ubucuruzi'],
+    profile:['Profil Yanjye','Hindura umwirondoro wawe'],
+    products:['Ibicuruzwa','Gucunga ibicuruzwa'],
+    orders:['Orders','Gucunga orders'],
+    inventory:['Ububiko','Gucunga stock'],
+    users:['Abakoresha','Gucunga abakiriya'],
+    settings:['Igenamiterere','Igenamiterere ry\'urubuga'],
+  };
+  
+  window.switchPanel = (name) => {
+    document.querySelectorAll('.sidebar-link').forEach(l=>l.classList.remove('active'));
+    document.querySelector(`.sidebar-link[data-panel="${name}"]`)?.classList.add('active');
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById('panel-'+name)?.classList.add('active');
+    const [t,s] = PANEL_TITLES[name] || ['Dashboard',''];
+    document.getElementById('pageTitle').textContent = t;
+    document.getElementById('pageSubtitle').textContent = s;
+    if(window.innerWidth < 768) toggleSidebar();
+
+    if(name==='overview') drawCharts();
+    if(name==='settings') loadSettings();
+    if(name==='profile') {
+      const user = auth.currentUser;
+      if (user) loadProfileData(user);
+    }
+  };
+  
+  document.querySelectorAll('.sidebar-link').forEach(l=>{
+    l.addEventListener('click', e=>{ 
+      if(l.dataset.panel) {
+        e.preventDefault(); 
+        switchPanel(l.dataset.panel); 
+      }
+    });
+  });
+
+  // ================= DATA LISTENERS =================
+  function startProductsListener() {
+    if(unsubProducts) unsubProducts();
+    unsubProducts = onSnapshot(collection(db, "products"), (snap) => {
+      products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      document.getElementById('stProducts').textContent = products.length;
+      document.getElementById('badgeProducts').textContent = products.length;
+      
+      // Update categories dropdown
+      updateCategories();
+      
+      renderProductsTable();
+      renderInventory();
+      if(document.getElementById('panel-overview').classList.contains('active')) drawCharts();
+    }, (err) => {
+      console.error('Products listener error', err);
+      document.getElementById('productTable').innerHTML = 
+        '<tr><td colspan="5" class="empty-state"><i class="fas fa-exclamation-triangle"></i>Habaye ikibazo cyo kubona ibicuruzwa. Reba Firestore Rules.</td></tr>';
+    });
+  }
+
+  // Update categories dynamically
+  function updateCategories() {
+    const catSelect = document.getElementById('pfCategory');
+    const filterSelect = document.getElementById('productCatFilter');
+    
+    // Get unique categories
+    const cats = [...new Set(products.map(p => p.category).filter(Boolean))];
+    
+    // Save current selection
+    const currentFilter = filterSelect.value;
+    
+    // Reset options (keep first empty option for filter)
+    filterSelect.innerHTML = '<option value="">Ibyiciro byose</option>';
+    
+    // Keep existing categories in modal, add new ones
+    const existingModalCats = Array.from(catSelect.options).map(o => o.value);
+    
+    cats.forEach(cat => {
+      if (!existingModalCats.includes(cat)) {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        catSelect.appendChild(opt);
+      }
+      
+      const optFilter = document.createElement('option');
+      optFilter.value = cat;
+      optFilter.textContent = cat;
+      filterSelect.appendChild(optFilter);
+    });
+    
+    filterSelect.value = currentFilter;
+  }
+
+  // Add new category function
+  window.addNewCategory = () => {
+    const newCat = prompt("Andika izina ry'icyiciro gishya (Urugero: Printers):");
+    if (newCat && newCat.trim()) {
+      const catSelect = document.getElementById('pfCategory');
+      const opt = document.createElement('option');
+      opt.value = newCat.trim();
+      opt.textContent = newCat.trim();
+      catSelect.appendChild(opt);
+      catSelect.value = newCat.trim();
+      showToast('Icyiciro gishya cyongeweho!');
+    }
+  };
+
+  function startOrdersListener() {
+    if(unsubOrders) unsubOrders();
+    unsubOrders = onSnapshot(collection(db, "orders"), (snap) => {
+      orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      orders.sort((a,b) => (b.createdAt?.seconds||0) - (a.createdAt?.seconds||0));
+      document.getElementById('stOrders').textContent = orders.length;
+      document.getElementById('badgeOrders').textContent = orders.length;
+      const total = orders.filter(o => o.status === 'delivered').reduce((s,o) => s + (Number(o.total)||0), 0);
+      document.getElementById('stRevenue').textContent = formatRWF(total);
+      renderOrdersTable();
+      renderMobileOrders();
+      updateNotifications();
+      if(document.getElementById('panel-overview').classList.contains('active')) drawCharts();
+    });
+  }
+
+  function startUsersListener() {
+    if(unsubUsers) unsubUsers();
+    unsubUsers = onSnapshot(collection(db, "users"), (snap) => {
+      users = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      document.getElementById('stUsers').textContent = users.length;
+      document.getElementById('badgeUsers').textContent = users.length;
+      renderUsersTable();
+    });
+  }
+
+  // ================= PRODUCTS =================
+  function renderProductsTable() {
+    const table = document.getElementById('productTable');
+    const search = (document.getElementById('productSearch').value || '').toLowerCase();
+    const cat = document.getElementById('productCatFilter').value;
+    
+    let filtered = products.filter(p => {
+      const matchSearch = !search || (p.name||'').toLowerCase().includes(search);
+      const matchCat = !cat || p.category === cat;
+      return matchSearch && matchCat;
+    });
+
+    if(filtered.length === 0) {
+      table.innerHTML = `<tr><td colspan="5" class="empty-state"><i class="fas fa-box-open"></i>Nta bicuruzwa birahari.</td></tr>`;
+      return;
+    }
+
+    table.innerHTML = filtered.map(p => `
+      <tr class="hover:bg-slate-50/80 transition-colors">
+        <td class="px-4 md:px-6 py-4">
+          <div class="flex items-center gap-3 md:gap-4">
+            <div class="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-slate-100 overflow-hidden shrink-0 border border-slate-200 shadow-sm">
+              <img src="${p.image || 'https://via.placeholder.com/100'}" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/100'" />
+            </div>
+            <div><p class="font-bold text-dark text-sm truncate max-w-[150px] md:max-w-[200px]">${escapeHtml(p.name||'-')}</p></div>
+          </div>
+        </td>
+        <td class="px-4 md:px-6 py-4 hidden md:table-cell"><span class="text-[11px] font-bold bg-primary/10 text-primary px-3 py-1.5 rounded-lg">${escapeHtml(p.category||'-')}</span></td>
+        <td class="px-4 md:px-6 py-4 text-sm font-black text-dark">${formatRWF(p.price)}</td>
+        <td class="px-4 md:px-6 py-4 hidden md:table-cell"><span class="text-[11px] font-bold ${p.stock===0?'bg-red-100 text-red-600':p.stock<5?'bg-accent/10 text-accent':'bg-green-100 text-green-700'} px-3 py-1.5 rounded-lg">${p.stock || 0} pcs</span></td>
+        <td class="px-4 md:px-6 py-4 text-right">
+          <button onclick="editProduct('${p.id}')" class="text-primary hover:bg-primary/10 w-9 h-9 rounded-xl transition inline-flex items-center justify-center" title="Hindura"><i class="fas fa-edit"></i></button>
+          <button onclick="deleteProduct('${p.id}')" class="text-red-500 hover:bg-red-50 w-9 h-9 rounded-xl transition inline-flex items-center justify-center" title="Siba"><i class="fas fa-trash"></i></button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  document.getElementById('productSearch').addEventListener('input', renderProductsTable);
+  document.getElementById('productCatFilter').addEventListener('change', renderProductsTable);
+  document.getElementById('globalSearch').addEventListener('input', (e) => {
+    const v = e.target.value;
+    if(document.getElementById('panel-products').classList.contains('active')) {
+      document.getElementById('productSearch').value = v;
+      renderProductsTable();
+    } else {
+      switchPanel('products');
+      document.getElementById('productSearch').value = v;
+      renderProductsTable();
+    }
+  });
+
+  window.openProductModal = () => {
+    document.getElementById('productForm').reset();
+    document.getElementById('pfEditId').value = '';
+    document.getElementById('modalTitle').innerHTML = 'Ongeramo <span class="text-gradient">Igicuruzwa</span>';
+    editingProductId = null;
+    currentUploadedImage = null;
+    resetUploadUI();
+    openModal('productModal');
+  };
+
+  function resetUploadUI() {
+    document.getElementById('uploadPlaceholder').classList.remove('hidden');
+    document.getElementById('imagePreview').classList.add('hidden');
+    document.getElementById('imagePreview').src = '';
+    document.getElementById('uploadProgress').classList.add('hidden');
+    document.getElementById('uploadProgressBar').style.width = '0%';
+    document.getElementById('removeImageBtn').classList.add('hidden');
+    document.getElementById('uploadArea').classList.remove('has-image');
+    document.getElementById('uploadArea').classList.remove('uploading');
+    document.getElementById('pfImageFile').value = '';
+  }
+
+  window.removeUploadedImage = () => {
+    currentUploadedImage = null;
+    resetUploadUI();
+    showToast('Ifoto yakuweho', 'info');
+  };
+
+  window.editProduct = (id) => {
+    const p = products.find(x => x.id === id);
+    if(!p) return;
+    editingProductId = id;
+    document.getElementById('pfEditId').value = id;
+    document.getElementById('pfName').value = p.name || '';
+    document.getElementById('pfCategory').value = p.category || 'Telefoni';
+    document.getElementById('pfPrice').value = p.price || 0;
+    document.getElementById('pfStock').value = p.stock || 0;
+    document.getElementById('modalTitle').innerHTML = 'Hindura <span class="text-gradient">Igicuruzwa</span>';
+    
+    if(p.image && p.image.startsWith('http')) {
+      currentUploadedImage = p.image;
+      document.getElementById('imagePreview').src = p.image;
+      document.getElementById('imagePreview').classList.remove('hidden');
+      document.getElementById('uploadPlaceholder').classList.add('hidden');
+      document.getElementById('removeImageBtn').classList.remove('hidden');
+      document.getElementById('uploadArea').classList.add('has-image');
+    } else {
+      currentUploadedImage = null;
+      resetUploadUI();
+    }
+    openModal('productModal');
+  };
+
+  window.handleImageUpload = async (event) => {
+    const file = event.target.files[0];
+    if(!file) return;
+
+    if(!file.type.startsWith('image/')) {
+      showToast('Dossiya itari ifoto!', 'error');
+      event.target.value = '';
+      return;
+    }
+    if(file.size > 5 * 1024 * 1024) {
+      showToast('Ifoto ni nini cyane (Max 5MB)', 'error');
+      event.target.value = '';
+      return;
+    }
+
+    isUploading = true;
+    const area = document.getElementById('uploadArea');
+    area.classList.add('uploading');
+    document.getElementById('uploadPlaceholder').classList.add('hidden');
+    document.getElementById('imagePreview').classList.add('hidden');
+    document.getElementById('uploadProgress').classList.remove('hidden');
+    document.getElementById('uploadProgressBar').style.width = '0%';
+    document.getElementById('uploadProgressText').textContent = '0%';
+
+    try {
+      const url = await uploadToCloudinary(file);
+      currentUploadedImage = url;
+      
+      document.getElementById('imagePreview').src = url;
+      document.getElementById('imagePreview').classList.remove('hidden');
+      document.getElementById('uploadProgress').classList.add('hidden');
+      document.getElementById('removeImageBtn').classList.remove('hidden');
+      area.classList.add('has-image');
+      showToast('✅ Ifoto yazamuwe!');
+    } catch (err) {
+      console.error(err);
+      showToast('Ifoto ntiyazamuwe: ' + err.message, 'error');
+      resetUploadUI();
+    } finally {
+      isUploading = false;
+      area.classList.remove('uploading');
+      event.target.value = '';
+    }
+  };
+
+  document.getElementById('productForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if(isUploading) return showToast('Tegereza ifoto irangire kuzamurwa...', 'info');
+    
+    const btn = document.getElementById('saveBtn');
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-circle-notch fa-spin text-lg"></i> Turi kubika...';
+    btn.disabled = true;
+
+    const data = {
+      name: document.getElementById('pfName').value.trim(),
+      category: document.getElementById('pfCategory').value,
+      price: parseFloat(document.getElementById('pfPrice').value) || 0,
+      stock: parseInt(document.getElementById('pfStock').value) || 0,
+      image: currentUploadedImage || 'https://via.placeholder.com/300',
+      updatedAt: serverTimestamp()
+    };
+
+    try {
+      if(editingProductId) {
+        await updateDoc(doc(db, "products", editingProductId), data);
+        showToast('✅ Igicuruzwa cyahinduwe!');
+      } else {
+        data.createdAt = serverTimestamp();
+        await addDoc(collection(db, "products"), data);
+        showToast('✅ Igicuruzwa cyongeweho!');
+      }
+      closeModal('productModal');
+    } catch (error) {
+      console.error(error);
+      showToast('Ntibyakunze kubika: ' + error.message, 'error');
+    } finally {
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+    }
+  });
+
+  window.deleteProduct = async (id) => {
+    if(!confirm('Uraizeza gusiba iki gicuruzwa?')) return;
+    try {
+      await deleteDoc(doc(db, "products", id));
+      showToast(`✅ Igicuruzwa cyasibwe!`);
+    } catch (error) {
+      console.error(error);
+      showToast('Ntibyakunze gusiba: ' + error.message, 'error');
+    }
+  };
+
+  // ================= ORDERS =================
+  function renderOrdersTable() {
+    const table = document.getElementById('orderTable');
+    const filter = document.getElementById('orderStatusFilter').value;
+    let filtered = orders.filter(o => !filter || o.status === filter);
+
+    if(filtered.length === 0) {
+      table.innerHTML = `<tr><td colspan="6" class="empty-state"><i class="fas fa-shopping-bag"></i>Nta orders zihari.</td></tr>`;
+      return;
+    }
+
+    const statusColors = {
+      pending: 'bg-yellow-100 text-yellow-700',
+      processing: 'bg-blue-100 text-blue-700',
+      shipped: 'bg-purple-100 text-purple-700',
+      delivered: 'bg-green-100 text-green-700',
+      cancelled: 'bg-red-100 text-red-600',
+    };
+
+    table.innerHTML = filtered.map(o => {
+      // Generate items html
+      let itemsHtml = '';
+      if (o.items && o.items.length > 0) {
+        itemsHtml = o.items.map(item => `
+          <div class="flex items-center gap-2 mb-1 last:mb-0">
+            <div class="w-6 h-6 rounded bg-slate-100 flex items-center justify-center overflow-hidden shrink-0">
+              <img src="${item.image || 'https://via.placeholder.com/50'}" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/50'" />
+            </div>
+            <span class="text-xs font-bold text-slate-700 truncate">${escapeHtml(item.name)} (x${item.qty})</span>
+          </div>
+        `).join('');
+      } else {
+        itemsHtml = `<span class="text-xs text-slate-400 italic">No items details</span>`;
+      }
+
+      return `
+      <tr class="hover:bg-slate-50/80 transition-colors">
+        <td class="px-6 py-4 font-bold text-sm text-dark">#${(o.orderNumber || o.id.slice(0,6)).toString().toUpperCase()}</td>
+        <td class="px-6 py-4">
+          <p class="font-bold text-dark text-sm">${escapeHtml(o.customerName || o.userName || 'Ntibizwi')}</p>
+          <p class="text-[11px] text-slate-400 font-medium">${escapeHtml(o.customerPhone || o.userPhone || '')}</p>
+        </td>
+        <td class="px-6 py-4 max-w-[200px]">
+          ${itemsHtml}
+        </td>
+        <td class="px-6 py-4 text-sm font-black text-dark">${formatRWF(o.total)}</td>
+        <td class="px-6 py-4">
+          <select onchange="updateOrderStatus('${o.id}', this.value)" class="text-[11px] font-bold ${statusColors[o.status]||'bg-slate-100 text-slate-600'} px-2 py-1.5 rounded-lg border-0 cursor-pointer">
+            ${['pending','processing','shipped','delivered','cancelled'].map(s => 
+              `<option value="${s}" ${o.status===s?'selected':''}>${s}</option>`
+            ).join('')}
+          </select>
+        </td>
+        <td class="px-6 py-4 text-right">
+          <button onclick="deleteOrder('${o.id}')" class="text-red-500 hover:bg-red-50 w-9 h-9 rounded-xl transition inline-flex items-center justify-center"><i class="fas fa-trash"></i></button>
+        </td>
+      </tr>
+      `;
+    }).join('');
+  }
+
+  // Mobile Orders View
+  function renderMobileOrders() {
+    const container = document.getElementById('orderMobileList');
+    const filter = document.getElementById('orderStatusFilter').value;
+    let filtered = orders.filter(o => !filter || o.status === filter);
+
+    if(filtered.length === 0) {
+      container.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm font-bold">Nta orders zihari.</div>`;
+      return;
+    }
+
+    const statusColors = {
+      pending: 'bg-yellow-100 text-yellow-700',
+      processing: 'bg-blue-100 text-blue-700',
+      shipped: 'bg-purple-100 text-purple-700',
+      delivered: 'bg-green-100 text-green-700',
+      cancelled: 'bg-red-100 text-red-600',
+    };
+
+    container.innerHTML = filtered.map(o => {
+      let itemsHtml = '';
+      if (o.items && o.items.length > 0) {
+        itemsHtml = o.items.map(item => `
+          <div class="flex items-center gap-2 mb-1 last:mb-0">
+            <div class="w-6 h-6 rounded bg-slate-100 flex items-center justify-center overflow-hidden shrink-0">
+              <img src="${item.image || 'https://via.placeholder.com/50'}" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/50'" />
+            </div>
+            <span class="text-xs font-bold text-slate-700 truncate">${escapeHtml(item.name)} (x${item.qty})</span>
+          </div>
+        `).join('');
+      } else {
+        itemsHtml = `<span class="text-xs text-slate-400 italic">No items details</span>`;
+      }
+
+      return `
+      <div class="p-4 bg-white hover:bg-slate-50 transition">
+        <div class="flex justify-between items-start mb-2">
+          <div>
+            <p class="font-bold text-dark text-sm">#${(o.orderNumber || o.id.slice(0,6)).toString().toUpperCase()}</p>
+            <p class="text-xs text-slate-500">${escapeHtml(o.customerName || 'Ntibizwi')} • ${escapeHtml(o.customerPhone || '')}</p>
+          </div>
+          <span class="text-xs font-black text-dark">${formatRWF(o.total)}</span>
+        </div>
+        
+        <div class="mb-3">
+          ${itemsHtml}
+        </div>
+
+        <div class="flex justify-between items-center gap-2">
+          <select onchange="updateOrderStatus('${o.id}', this.value)" class="text-[11px] font-bold ${statusColors[o.status]||'bg-slate-100 text-slate-600'} px-2 py-1.5 rounded-lg border-0 cursor-pointer">
+            ${['pending','processing','shipped','delivered','cancelled'].map(s => 
+              `<option value="${s}" ${o.status===s?'selected':''}>${s}</option>`
+            ).join('')}
+          </select>
+          <button onclick="deleteOrder('${o.id}')" class="text-red-500 hover:bg-red-50 w-8 h-8 rounded-xl transition inline-flex items-center justify-center"><i class="fas fa-trash text-xs"></i></button>
+        </div>
+      </div>
+      `;
+    }).join('');
+  }
+
+  document.getElementById('orderStatusFilter').addEventListener('change', () => {
+    renderOrdersTable();
+    renderMobileOrders();
+  });
+
+  window.updateOrderStatus = async (id, status) => {
+    try {
+      await updateDoc(doc(db, "orders", id), { status, updatedAt: serverTimestamp() });
+      showToast('✅ Status yahinduwe');
+    } catch(e) {
+      console.error(e);
+      showToast('Ntibyakunze guhindura: ' + e.message, 'error');
+    }
+  };
+
+  window.deleteOrder = async (id) => {
+    if(!confirm('Uraizeza gusiba iyi order?')) return;
+    try {
+      await deleteDoc(doc(db, "orders", id));
+      showToast('✅ Order yasibwe');
+    } catch(e) {
+      showToast('Ntibyakunze gusiba', 'error');
+    }
+  };
+
+  // ================= INVENTORY =================
+  function renderInventory() {
+    const total = products.reduce((s,p) => s + (Number(p.stock)||0), 0);
+    const out = products.filter(p => (p.stock||0) === 0).length;
+    const low = products.filter(p => (p.stock||0) > 0 && (p.stock||0) < 5).length;
+    document.getElementById('invTotal').textContent = total;
+    document.getElementById('invOut').textContent = out;
+    document.getElementById('invLow').textContent = low;
+
+    const table = document.getElementById('inventoryTable');
+    if(products.length === 0) {
+      table.innerHTML = `<tr><td colspan="4" class="empty-state"><i class="fas fa-warehouse"></i>Nta bicuruzwa bihari.</td></tr>`;
+      return;
+    }
+
+    table.innerHTML = products.map(p => `
+      <tr class="hover:bg-slate-50/80 transition-colors">
+        <td class="px-6 py-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-slate-100 overflow-hidden border border-slate-200">
+              <img src="${p.image || 'https://via.placeholder.com/100'}" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/100'" />
+            </div>
+            <p class="font-bold text-sm text-dark">${escapeHtml(p.name||'-')}</p>
+          </div>
+        </td>
+        <td class="px-6 py-4 text-sm font-black text-dark">${p.stock || 0}</td>
+        <td class="px-6 py-4">
+          <span class="text-[11px] font-bold ${p.stock===0?'bg-red-100 text-red-600':p.stock<5?'bg-accent/10 text-accent':'bg-green-100 text-green-700'} px-3 py-1.5 rounded-lg">
+            ${p.stock===0?'Bishize':p.stock<5?'Bike':'Bihagije'}
+          </span>
+        </td>
+        <td class="px-6 py-4 text-right">
+          <div class="flex items-center justify-end gap-2">
+            <input type="number" min="0" value="${p.stock||0}" 
+              onchange="updateStock('${p.id}', this.value)"
+              class="w-20 px-2 py-1.5 rounded-lg border border-slate-200 text-sm font-bold text-center" />
+          </div>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  window.updateStock = async (id, newStock) => {
+    const n = parseInt(newStock) || 0;
+    if(n < 0) return showToast('Stock ntishobora kuba munsi ya 0', 'error');
+    try {
+      await updateDoc(doc(db, "products", id), { stock: n, updatedAt: serverTimestamp() });
+      showToast(`✅ Stock yahinduwe: ${n}`);
+    } catch(e) {
+      showToast('Ntibyakunze guhindura stock', 'error');
+    }
+  };
+
+  // ================= USERS =================
+  function renderUsersTable() {
+    const table = document.getElementById('userTable');
+    if(users.length === 0) {
+      table.innerHTML = `<tr><td colspan="4" class="empty-state"><i class="fas fa-users"></i>Nta bakoresha barahari. Bazagaragara iyo biyandikishije.</td></tr>`;
+      return;
+    }
+    table.innerHTML = users.map(u => `
+      <tr class="hover:bg-slate-50/80 transition-colors">
+        <td class="px-6 py-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-black text-sm">
+              ${(u.name || u.email || '?')[0].toUpperCase()}
+            </div>
+            <p class="font-bold text-sm text-dark">${escapeHtml(u.name || u.displayName || '-')}</p>
+          </div>
+        </td>
+        <td class="px-6 py-4 text-sm text-slate-600">${escapeHtml(u.email || '-')}</td>
+        <td class="px-6 py-4 text-sm text-slate-600">${escapeHtml(u.phone || u.phoneNumber || '-')}</td>
+        <td class="px-6 py-4 text-right">
+          <button onclick="deleteUser('${u.id}')" class="text-red-500 hover:bg-red-50 w-9 h-9 rounded-xl transition inline-flex items-center justify-center"><i class="fas fa-trash"></i></button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  window.deleteUser = async (id) => {
+    if(!confirm('Uraizeza gusiba uyu ukoresha? (Ntibisiba muri Auth, gusa muri Firestore)')) return;
+    try {
+      await deleteDoc(doc(db, "users", id));
+      showToast('✅ Ukoresha yasibwe');
+    } catch(e) {
+      showToast('Ntibyakunze gusiba', 'error');
+    }
+  };
+
+  // ================= SETTINGS =================
+  async function loadSettings() {
+    try {
+      const snap = await getDoc(doc(db, "settings", "site"));
+      if(snap.exists()) {
+        const s = snap.data();
+        document.getElementById('setSiteName').value = s.siteName || 'CHANCE SHARE LTD';
+        document.getElementById('setEmail').value = s.email || 'info@ebenezer.com';
+        document.getElementById('setPhone').value = s.phone || '+250 788 000 000';
+        document.getElementById('payMomo').checked = s.payMomo !== false;
+        document.getElementById('payAirtel').checked = s.payAirtel !== false;
+        document.getElementById('payCash').checked = s.payCash !== false;
+      }
+    } catch(e) {
+      console.error('Settings load error', e);
+    }
+  }
+
+  window.saveSettings = async () => {
+    const btn = document.getElementById('saveSettingsBtn');
+    const original = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Turi kubika...';
+    btn.disabled = true;
+    try {
+      await setDoc(doc(db, "settings", "site"), {
+        siteName: document.getElementById('setSiteName').value,
+        email: document.getElementById('setEmail').value,
+        phone: document.getElementById('setPhone').value,
+        payMomo: document.getElementById('payMomo').checked,
+        payAirtel: document.getElementById('payAirtel').checked,
+        payCash: document.getElementById('payCash').checked,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+      showToast('✅ Igenamiterere ryabitswe!');
+    } catch(e) {
+      showToast('Ntibyakunze kubika: ' + e.message, 'error');
+    } finally {
+      btn.innerHTML = original;
+      btn.disabled = false;
+    }
+  };
+
+  // ================= NOTIFICATIONS =================
+  function updateNotifications() {
+    const pending = orders.filter(o => o.status === 'pending');
+    const low = products.filter(p => (p.stock||0) > 0 && (p.stock||0) < 5);
+    const list = document.getElementById('notifList');
+    const dot = document.getElementById('notifDot');
+    const dot2 = document.getElementById('notifDot2');
+    
+    if(pending.length === 0 && low.length === 0) {
+      list.innerHTML = '<div class="px-5 py-6 text-center text-xs text-slate-400 font-bold">Nta matangazo mashya</div>';
+      dot.classList.add('hidden');
+      dot2.classList.add('hidden');
+      return;
+    }
+    
+    dot.classList.remove('hidden');
+    dot2.classList.remove('hidden');
+    let html = '';
+    pending.slice(0,3).forEach(o => {
+      html += `
+        <div class="px-5 py-4 border-b border-slate-50 hover:bg-slate-50 cursor-pointer transition flex gap-3" onclick="switchPanel('orders')">
+          <div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0"><i class="fas fa-shopping-bag text-xs"></i></div>
+          <div><p class="text-xs font-bold text-dark">Order nshya #${(o.orderNumber||o.id.slice(0,6)).toString().toUpperCase()}</p><p class="text-[10px] text-slate-400 mt-0.5">${formatDate(o.createdAt)}</p></div>
+        </div>`;
+    });
+    low.slice(0,3).forEach(p => {
+      html += `
+        <div class="px-5 py-4 border-b border-slate-50 hover:bg-slate-50 cursor-pointer transition flex gap-3" onclick="switchPanel('inventory')">
+          <div class="w-8 h-8 rounded-full bg-red-100 text-red-500 flex items-center justify-center shrink-0"><i class="fas fa-exclamation-triangle text-xs"></i></div>
+          <div><p class="text-xs font-bold text-dark">Stock nkeya: ${escapeHtml(p.name)}</p><p class="text-[10px] text-slate-400 mt-0.5">${p.stock} pcs zisigaye</p></div>
+        </div>`;
+    });
+    list.innerHTML = html;
+  }
+
+  // ================= CHARTS =================
+  function drawCharts() {
+    const ctxSales = document.getElementById('salesChart');
+    if(ctxSales) {
+      if(charts.sales) charts.sales.destroy();
+      let monthly = [0,0,0,0,0,0];
+      const now = new Date();
+      orders.filter(o => o.status === 'delivered').forEach(o => {
+        const d = o.createdAt?.toDate ? o.createdAt.toDate() : new Date();
+        const m = d.getMonth();
+        if(m >= now.getMonth()-5 && m <= now.getMonth()) {
+          monthly[m >= now.getMonth()-5 ? m - (now.getMonth()-5) : m] += (Number(o.total)||0);
+        }
+      });
+      const hasData = monthly.some(x => x > 0);
+      if(!hasData) monthly = [1200000,1800000,1500000,2200000,1900000,2800000];
+      
+      const labels = [];
+      for(let i=5;i>=0;i--) {
+        const d = new Date(now.getFullYear(), now.getMonth()-i, 1);
+        labels.push(d.toLocaleDateString('rw-RW', { month:'short' }));
+      }
+      
+      charts.sales = new Chart(ctxSales, {
+        type:'line',
+        data:{ labels, datasets:[{
+          label:'Amafaranga', data: monthly,
+          borderColor:'#0ea5e9', backgroundColor:'rgba(14,165,233,.1)',
+          borderWidth: 3, fill:true, tension:.4, pointRadius:4, pointBackgroundColor:'#fff', pointBorderWidth:2
+        }]},
+        options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ y:{ ticks:{callback:v=>v>=1000000?(v/1000000).toFixed(1)+'M':v}, grid:{borderDash:[5,5]} }, x:{grid:{display:false}} } }
+      });
+    }
+
+    const ctxCat = document.getElementById('categoryChart');
+    if(ctxCat) {
+      if(charts.category) charts.category.destroy();
+      const counts = {};
+      products.forEach(p => counts[p.category] = (counts[p.category]||0)+1);
+      const labels = Object.keys(counts);
+      const data = Object.values(counts);
+      charts.category = new Chart(ctxCat, {
+        type:'doughnut',
+        data:{ labels: labels.length?labels:['Nta bicuruzwa'], datasets:[{ data: data.length?data:[1], backgroundColor:['#0ea5e9','#8b5cf6','#ec4899','#10b981','#f59e0b','#6366f1'], borderWidth:0, hoverOffset:10 }] },
+        options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom', labels:{font:{size:11, family:'Inter', weight:'bold'}}}}, cutout:'70%' }
+      });
+    }
+  }
+
+  // ================= INIT =================
+  function initApp() {
+    startProductsListener();
+    startOrdersListener();
+    startUsersListener();
+    drawCharts();
+  }
+
+</script>
+
+</body>
+</html>
