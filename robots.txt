@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://chancesharecompany-ltd.vercel.app/sitemap.xml
