@@ -587,6 +587,26 @@ tailwind.config = {
 </div>
 
 <div id="toastBox" class="fixed top-4 right-4 md:top-6 md:right-6 z-[100] space-y-3"></div>
+<!-- ============================================================ -->
+<!-- 🖼️ IMAGE LIGHTBOX MODAL (Kureba ifoto nini) -->
+<!-- ============================================================ -->
+<div id="imageLightbox" class="hidden fixed inset-0 z-[200] bg-slate-900/95 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightbox(event)">
+  <!-- Close button -->
+  <button onclick="closeLightbox(event)" class="absolute top-4 right-4 md:top-6 md:right-6 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition z-10 backdrop-blur-sm border border-white/20">
+    <i class="fas fa-times text-xl"></i>
+  </button>
+  
+  <!-- Image + info -->
+  <div class="max-w-3xl w-full flex flex-col items-center gap-4 anim-scale" onclick="event.stopPropagation()">
+    <div class="bg-white rounded-2xl overflow-hidden shadow-2xl max-h-[75vh] flex items-center justify-center w-full">
+      <img id="lightboxImg" src="" alt="" class="max-w-full max-h-[75vh] object-contain" />
+    </div>
+    <div class="text-center text-white">
+      <p id="lightboxName" class="font-black text-lg md:text-xl"></p>
+      <p id="lightboxQty" class="text-sm text-slate-300 font-bold mt-1"></p>
+    </div>
+  </div>
+</div>
 
 <!-- ============================================================ -->
 <!-- 🟢 HANO NI HO BUTO YA DOWNLOAD APP YASHYIZWE (FLOATING BUTTON) -->
@@ -1436,7 +1456,7 @@ const firebaseConfig = {
     }
   });
 
-  window.deleteProduct = async (id) => {
+    window.deleteProduct = async (id) => {
     if(!confirm('Uraizeza gusiba iki gicuruzwa?')) return;
     try {
       await deleteDoc(doc(db, "products", id));
@@ -1446,133 +1466,6 @@ const firebaseConfig = {
       showToast('Ntibyakunze gusiba: ' + error.message, 'error');
     }
   };
-
-  // ================= ORDERS =================
-  function renderOrdersTable() {
-    const table = document.getElementById('orderTable');
-    const filter = document.getElementById('orderStatusFilter').value;
-    let filtered = orders.filter(o => !filter || o.status === filter);
-
-    if(filtered.length === 0) {
-      table.innerHTML = `<tr><td colspan="6" class="empty-state"><i class="fas fa-shopping-bag"></i>Nta orders zihari.</td></tr>`;
-      return;
-    }
-
-    const statusColors = {
-      pending: 'bg-yellow-100 text-yellow-700',
-      processing: 'bg-blue-100 text-blue-700',
-      shipped: 'bg-purple-100 text-purple-700',
-      delivered: 'bg-green-100 text-green-700',
-      cancelled: 'bg-red-100 text-red-600',
-    };
-
-    table.innerHTML = filtered.map(o => {
-      // Generate items html
-      let itemsHtml = '';
-      if (o.items && o.items.length > 0) {
-        itemsHtml = o.items.map(item => `
-          <div class="flex items-center gap-2 mb-1 last:mb-0">
-            <div class="w-6 h-6 rounded bg-slate-100 flex items-center justify-center overflow-hidden shrink-0">
-              <img src="${item.image || 'https://via.placeholder.com/50'}" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/50'" />
-            </div>
-            <span class="text-xs font-bold text-slate-700 truncate">${escapeHtml(item.name)} (x${item.qty})</span>
-          </div>
-        `).join('');
-      } else {
-        itemsHtml = `<span class="text-xs text-slate-400 italic">No items details</span>`;
-      }
-
-      return `
-      <tr class="hover:bg-slate-50/80 transition-colors">
-        <td class="px-6 py-4 font-bold text-sm text-dark">#${(o.orderNumber || o.id.slice(0,6)).toString().toUpperCase()}</td>
-        <td class="px-6 py-4">
-          <p class="font-bold text-dark text-sm">${escapeHtml(o.customerName || o.userName || 'Ntibizwi')}</p>
-          <p class="text-[11px] text-slate-400 font-medium">${escapeHtml(o.customerPhone || o.userPhone || '')}</p>
-        </td>
-        <td class="px-6 py-4 max-w-[200px]">
-          ${itemsHtml}
-        </td>
-        <td class="px-6 py-4 text-sm font-black text-dark">${formatRWF(o.total)}</td>
-        <td class="px-6 py-4">
-          <select onchange="updateOrderStatus('${o.id}', this.value)" class="text-[11px] font-bold ${statusColors[o.status]||'bg-slate-100 text-slate-600'} px-2 py-1.5 rounded-lg border-0 cursor-pointer">
-            ${['pending','processing','shipped','delivered','cancelled'].map(s => 
-              `<option value="${s}" ${o.status===s?'selected':''}>${s}</option>`
-            ).join('')}
-          </select>
-        </td>
-        <td class="px-6 py-4 text-right">
-          <button onclick="deleteOrder('${o.id}')" class="text-red-500 hover:bg-red-50 w-9 h-9 rounded-xl transition inline-flex items-center justify-center"><i class="fas fa-trash"></i></button>
-        </td>
-      </tr>
-      `;
-    }).join('');
-  }
-
-  // Mobile Orders View
-  function renderMobileOrders() {
-    const container = document.getElementById('orderMobileList');
-    const filter = document.getElementById('orderStatusFilter').value;
-    let filtered = orders.filter(o => !filter || o.status === filter);
-
-    if(filtered.length === 0) {
-      container.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm font-bold">Nta orders zihari.</div>`;
-      return;
-    }
-
-    const statusColors = {
-      pending: 'bg-yellow-100 text-yellow-700',
-      processing: 'bg-blue-100 text-blue-700',
-      shipped: 'bg-purple-100 text-purple-700',
-      delivered: 'bg-green-100 text-green-700',
-      cancelled: 'bg-red-100 text-red-600',
-    };
-
-    container.innerHTML = filtered.map(o => {
-      let itemsHtml = '';
-      if (o.items && o.items.length > 0) {
-        itemsHtml = o.items.map(item => `
-          <div class="flex items-center gap-2 mb-1 last:mb-0">
-            <div class="w-6 h-6 rounded bg-slate-100 flex items-center justify-center overflow-hidden shrink-0">
-              <img src="${item.image || 'https://via.placeholder.com/50'}" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/50'" />
-            </div>
-            <span class="text-xs font-bold text-slate-700 truncate">${escapeHtml(item.name)} (x${item.qty})</span>
-          </div>
-        `).join('');
-      } else {
-        itemsHtml = `<span class="text-xs text-slate-400 italic">No items details</span>`;
-      }
-
-      return `
-      <div class="p-4 bg-white hover:bg-slate-50 transition">
-        <div class="flex justify-between items-start mb-2">
-          <div>
-            <p class="font-bold text-dark text-sm">#${(o.orderNumber || o.id.slice(0,6)).toString().toUpperCase()}</p>
-            <p class="text-xs text-slate-500">${escapeHtml(o.customerName || 'Ntibizwi')} • ${escapeHtml(o.customerPhone || '')}</p>
-          </div>
-          <span class="text-xs font-black text-dark">${formatRWF(o.total)}</span>
-        </div>
-        
-        <div class="mb-3">
-          ${itemsHtml}
-        </div>
-
-        <div class="flex justify-between items-center gap-2">
-          <select onchange="updateOrderStatus('${o.id}', this.value)" class="text-[11px] font-bold ${statusColors[o.status]||'bg-slate-100 text-slate-600'} px-2 py-1.5 rounded-lg border-0 cursor-pointer">
-            ${['pending','processing','shipped','delivered','cancelled'].map(s => 
-              `<option value="${s}" ${o.status===s?'selected':''}>${s}</option>`
-            ).join('')}
-          </select>
-          <button onclick="deleteOrder('${o.id}')" class="text-red-500 hover:bg-red-50 w-8 h-8 rounded-xl transition inline-flex items-center justify-center"><i class="fas fa-trash text-xs"></i></button>
-        </div>
-      </div>
-      `;
-    }).join('');
-  }
-
-  document.getElementById('orderStatusFilter').addEventListener('change', () => {
-    renderOrdersTable();
-    renderMobileOrders();
-  });
 
   window.updateOrderStatus = async (id, status) => {
     try {
@@ -1815,6 +1708,221 @@ const firebaseConfig = {
     startOrdersListener();
     startUsersListener();
     drawCharts();
+  }
+// ============================================================
+// 🖼️ LIGHTBOX (Kureba ifoto nini iyo uyikandaho)
+// ============================================================
+window.openLightbox = (src, name, qty) => {
+  if (!src) return;
+  const lb = document.getElementById('imageLightbox');
+  const img = document.getElementById('lightboxImg');
+  img.src = src;
+  img.alt = name || 'Product image';
+  document.getElementById('lightboxName').textContent = name || '';
+  document.getElementById('lightboxQty').textContent = qty ? `Umubare watumijwe: ${qty}` : '';
+  lb.classList.remove('hidden');
+  // Kuzuza scroll ya background
+  document.body.style.overflow = 'hidden';
+};
+
+window.closeLightbox = (e) => {
+  if (e && e.target && e.target.id !== 'imageLightbox' && !e.target.closest('button[onclick*="closeLightbox"]')) {
+    // Ntifunga iyo ukanda imbere (kuri image cyangwa info)
+    if (e.target.closest('.anim-scale')) return;
+  }
+  document.getElementById('imageLightbox').classList.add('hidden');
+  document.body.style.overflow = '';
+};
+
+// Funga na ESC key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const lb = document.getElementById('imageLightbox');
+    if (lb && !lb.classList.contains('hidden')) {
+      closeLightbox();
+    }
+  }
+});
+  // ================= ORDERS =================
+  function renderOrdersTable() {
+    const table = document.getElementById('orderTable');
+    if (!table) return;
+
+    const filter = document.getElementById('orderStatusFilter').value;
+    let filtered = orders.filter(o => !filter || o.status === filter);
+
+    if(filtered.length === 0) {
+      table.innerHTML = `<tr><td colspan="6" class="empty-state"><i class="fas fa-shopping-bag"></i>Nta orders zihari.</td></tr>`;
+      return;
+    }
+
+    const statusColors = {
+      pending: 'bg-yellow-100 text-yellow-700',
+      processing: 'bg-blue-100 text-blue-700',
+      shipped: 'bg-purple-100 text-purple-700',
+      delivered: 'bg-green-100 text-green-700',
+      cancelled: 'bg-red-100 text-red-600',
+    };
+
+    table.innerHTML = filtered.map(o => {
+      let itemsHtml = '';
+      if (o.items && o.items.length > 0) {
+        itemsHtml = o.items.map(item => {
+          let imgSrc = (item.image && String(item.image).startsWith('http'))
+            ? item.image
+            : null;
+
+          if (!imgSrc) {
+            const prod = products.find(p =>
+              (item.productId && p.id === item.productId) ||
+              (item.id && p.id === item.id) ||
+              (p.name && item.name && p.name.toLowerCase() === item.name.toLowerCase())
+            );
+            if (prod && prod.image && String(prod.image).startsWith('http')) {
+              imgSrc = prod.image;
+            }
+          }
+
+          if (!imgSrc) {
+            imgSrc = 'https://placehold.co/50x50/e2e8f0/64748b?text=No+Img';
+          }
+
+          const safeName = escapeHtml(item.name || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+          const qty = Number(item.qty) || 0;
+
+          return `
+            <div class="flex items-center gap-2 mb-1 last:mb-0 group/item">
+              <div onclick="openLightbox('${imgSrc}', '${safeName}', ${qty})"
+                   class="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center overflow-hidden shrink-0 border border-slate-200 cursor-pointer hover:ring-2 hover:ring-primary hover:scale-110 transition-all"
+                   title="Kanda urebe ifoto">
+                <img src="${imgSrc}"
+                     alt="${escapeHtml(item.name || '')}"
+                     class="w-full h-full object-cover pointer-events-none"
+                     onerror="this.onerror=null; this.src='https://placehold.co/50x50/e2e8f0/64748b?text=No+Img';" />
+              </div>
+              <span class="text-xs font-bold text-slate-700 truncate group-hover/item:text-primary transition">${escapeHtml(item.name)} (x${item.qty})</span>
+            </div>
+          `;
+        }).join('');
+      } else {
+        itemsHtml = `<span class="text-xs text-slate-400 italic">No items details</span>`;
+      }
+
+      return `
+      <tr class="hover:bg-slate-50/80 transition-colors">
+        <td class="px-6 py-4 font-bold text-sm text-dark">#${(o.orderNumber || o.id.slice(0,6)).toString().toUpperCase()}</td>
+        <td class="px-6 py-4">
+          <p class="font-bold text-dark text-sm">${escapeHtml(o.customerName || o.userName || 'Ntibizwi')}</p>
+          <p class="text-[11px] text-slate-400 font-medium">${escapeHtml(o.customerPhone || o.userPhone || '')}</p>
+        </td>
+        <td class="px-6 py-4 max-w-[220px]">
+          ${itemsHtml}
+        </td>
+        <td class="px-6 py-4 text-sm font-black text-dark">${formatRWF(o.total)}</td>
+        <td class="px-6 py-4">
+          <select onchange="updateOrderStatus('${o.id}', this.value)" class="text-[11px] font-bold ${statusColors[o.status]||'bg-slate-100 text-slate-600'} px-2 py-1.5 rounded-lg border-0 cursor-pointer">
+            ${['pending','processing','shipped','delivered','cancelled'].map(s => 
+              `<option value="${s}" ${o.status===s?'selected':''}>${s}</option>`
+            ).join('')}
+          </select>
+        </td>
+        <td class="px-6 py-4 text-right">
+          <button onclick="deleteOrder('${o.id}')" class="text-red-500 hover:bg-red-50 w-9 h-9 rounded-xl transition inline-flex items-center justify-center"><i class="fas fa-trash"></i></button>
+        </td>
+      </tr>
+      `;
+    }).join('');
+  }
+
+  function renderMobileOrders() {
+    const container = document.getElementById('orderMobileList');
+    if (!container) return;
+
+    const filter = document.getElementById('orderStatusFilter').value;
+    let filtered = orders.filter(o => !filter || o.status === filter);
+
+    if(filtered.length === 0) {
+      container.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm font-bold">Nta orders zihari.</div>`;
+      return;
+    }
+
+    const statusColors = {
+      pending: 'bg-yellow-100 text-yellow-700',
+      processing: 'bg-blue-100 text-blue-700',
+      shipped: 'bg-purple-100 text-purple-700',
+      delivered: 'bg-green-100 text-green-700',
+      cancelled: 'bg-red-100 text-red-600',
+    };
+
+    container.innerHTML = filtered.map(o => {
+      let itemsHtml = '';
+      if (o.items && o.items.length > 0) {
+        itemsHtml = o.items.map(item => {
+          let imgSrc = (item.image && String(item.image).startsWith('http'))
+            ? item.image
+            : null;
+
+          if (!imgSrc) {
+            const prod = products.find(p =>
+              (item.productId && p.id === item.productId) ||
+              (item.id && p.id === item.id) ||
+              (p.name && item.name && p.name.toLowerCase() === item.name.toLowerCase())
+            );
+            if (prod && prod.image && String(prod.image).startsWith('http')) {
+              imgSrc = prod.image;
+            }
+          }
+
+          if (!imgSrc) {
+            imgSrc = 'https://placehold.co/50x50/e2e8f0/64748b?text=No+Img';
+          }
+
+          const safeName = escapeHtml(item.name || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+          const qty = Number(item.qty) || 0;
+
+          return `
+            <div class="flex items-center gap-2 mb-1 last:mb-0 group/item">
+              <div onclick="openLightbox('${imgSrc}', '${safeName}', ${qty})"
+                   class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center overflow-hidden shrink-0 border border-slate-200 cursor-pointer active:ring-2 active:ring-primary hover:ring-2 hover:ring-primary hover:scale-110 transition-all"
+                   title="Kanda urebe ifoto">
+                <img src="${imgSrc}"
+                     alt="${escapeHtml(item.name || '')}"
+                     class="w-full h-full object-cover pointer-events-none"
+                     onerror="this.onerror=null; this.src='https://placehold.co/50x50/e2e8f0/64748b?text=No+Img';" />
+              </div>
+              <span class="text-xs font-bold text-slate-700 truncate group-hover/item:text-primary transition">${escapeHtml(item.name)} (x${item.qty})</span>
+            </div>
+          `;
+        }).join('');
+      } else {
+        itemsHtml = `<span class="text-xs text-slate-400 italic">No items details</span>`;
+      }
+
+      return `
+      <div class="p-4 bg-white hover:bg-slate-50 transition">
+        <div class="flex justify-between items-start mb-2">
+          <div>
+            <p class="font-bold text-dark text-sm">#${(o.orderNumber || o.id.slice(0,6)).toString().toUpperCase()}</p>
+            <p class="text-xs text-slate-500">${escapeHtml(o.customerName || 'Ntibizwi')} • ${escapeHtml(o.customerPhone || '')}</p>
+          </div>
+          <span class="text-xs font-black text-dark">${formatRWF(o.total)}</span>
+        </div>
+        
+        <div class="mb-3 space-y-1">
+          ${itemsHtml}
+        </div>
+
+        <div class="flex justify-between items-center gap-2">
+          <select onchange="updateOrderStatus('${o.id}', this.value)" class="text-[11px] font-bold ${statusColors[o.status]||'bg-slate-100 text-slate-600'} px-2 py-1.5 rounded-lg border-0 cursor-pointer">
+            ${['pending','processing','shipped','delivered','cancelled'].map(s => 
+              `<option value="${s}" ${o.status===s?'selected':''}>${s}</option>`
+            ).join('')}
+          </select>
+          <button onclick="deleteOrder('${o.id}')" class="text-red-500 hover:bg-red-50 w-8 h-8 rounded-xl transition inline-flex items-center justify-center"><i class="fas fa-trash text-xs"></i></button>
+        </div>
+      </div>
+      `;
+    }).join('');
   }
 
 </script>
